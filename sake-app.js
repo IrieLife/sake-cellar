@@ -6,7 +6,7 @@ const state = {
 
 const tohokuPrefs = new Set(["青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県"]);
 const visitorCounterConfig = {
-  goatCounterCode: "",
+  goatCounterCode: "irielife",
   adminStorageKey: "sake-cellar-admin-visitor",
 };
 
@@ -241,7 +241,7 @@ const bindFilters = () => {
   }
 };
 
-fetch("sake-data.json?v=20260817-seo-v1")
+fetch("sake-data.json?v=20260823-goatcounter-v1")
   .then((response) => {
     if (!response.ok) throw new Error(`sake-data.jsonを読み込めませんでした: ${response.status}`);
     return response.json();
