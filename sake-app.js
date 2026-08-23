@@ -147,11 +147,7 @@ const initVisitorCounter = () => {
   const badge = document.getElementById("visitorBadge");
   if (!badge) return;
 
-  if (isAdminVisitor()) {
-    setVisitorCounterState("除外中", "管理者アクセス", true);
-    return;
-  }
-
+  const adminVisitor = isAdminVisitor();
   const code = visitorCounterConfig.goatCounterCode.trim();
   if (!code) {
     setVisitorCounterState("--", "計測サービス未設定");
@@ -166,14 +162,14 @@ const initVisitorCounter = () => {
   script.async = true;
   script.dataset.goatcounter = `${baseUrl}/count`;
   script.addEventListener("load", () => {
-    if (window.goatcounter?.count) window.goatcounter.count({});
+    if (!adminVisitor && window.goatcounter?.count) window.goatcounter.count({});
 
     fetch(`${baseUrl}/counter/TOTAL.json`)
       .then((response) => response.ok ? response.json() : Promise.reject(response))
-      .then((data) => setVisitorCounterState(data.count || "--", "累計訪問"))
-      .catch(() => setVisitorCounterState("--", "集計取得不可"));
+      .then((data) => setVisitorCounterState(data.count || "--", adminVisitor ? "管理者除外中" : "累計訪問", adminVisitor))
+      .catch(() => setVisitorCounterState("--", adminVisitor ? "管理者除外中" : "集計反映待ち", adminVisitor));
   });
-  script.addEventListener("error", () => setVisitorCounterState("--", "集計読込不可"));
+  script.addEventListener("error", () => setVisitorCounterState("--", adminVisitor ? "管理者除外中" : "集計読込不可", adminVisitor));
   document.head.appendChild(script);
 };
 
@@ -241,7 +237,7 @@ const bindFilters = () => {
   }
 };
 
-fetch("sake-data.json?v=20260823-goatcounter-v1")
+fetch("sake-data.json?v=20260823-goatcounter-v2")
   .then((response) => {
     if (!response.ok) throw new Error(`sake-data.jsonを読み込めませんでした: ${response.status}`);
     return response.json();
