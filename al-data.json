@@ -1882,14 +1882,14 @@
     "legacy_id": "add-20261220-130",
     "name": "文佳人",
     "reading": "ぶんかじん",
-    "rating": 5,
+    "rating": 6,
     "classification": "純米 辛口",
     "prefecture": "高知県",
     "brewery": "アリサワ酒造",
-    "drank_on": null,
-    "comment": null,
+    "drank_on": "2017-12-20",
+    "comment": "【辛口純米】\n若い40歳の人が作ってる。個性的な味わいで、一口目のインパクト大。中域の広がり、後味まで楽しめる。",
     "created_at": "2021-09-04T03:09:00+00:00",
-    "updated_at": "2026-12-19T15:37:42.85123+00:00",
+    "updated_at": "2026-12-19T16:40:18.334323+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0039.jpg",
