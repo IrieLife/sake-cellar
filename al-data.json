@@ -1,0 +1,469 @@
+[
+  {
+    "id": "4ab45d75-f434-464e-a1de-041cdc141400",
+    "legacy_id": "al-0023",
+    "name": "中乗さん",
+    "reading": "なかのり",
+    "rating": null,
+    "classification": "辛口生/美山錦",
+    "prefecture": "長野県",
+    "brewery": "中善酒造",
+    "drank_on": null,
+    "comment": "池袋 方舟にて。評価不明",
+    "created_at": "2026-08-16T03:20:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0023.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "dfde646c-0999-475c-bdfe-ba13c07150f5",
+    "legacy_id": "al-0022",
+    "name": "春鹿",
+    "reading": null,
+    "rating": null,
+    "classification": "純米・超辛口",
+    "prefecture": "奈良県",
+    "brewery": "今西清兵衛商店",
+    "drank_on": null,
+    "comment": "池袋　酒菜家[さかなや]にて。評価不明",
+    "created_at": "2026-08-16T03:19:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": []
+  },
+  {
+    "id": "9ea58c46-d3c9-49b4-afb4-0cfb0f31a952",
+    "legacy_id": "al-0021",
+    "name": "雪男",
+    "reading": null,
+    "rating": null,
+    "classification": "本醸造",
+    "prefecture": "新潟県",
+    "brewery": "青木酒",
+    "drank_on": null,
+    "comment": "池袋 方舟にて。評価不明",
+    "created_at": "2026-08-16T03:18:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0021.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "6c621d85-2c52-4813-9274-156bd510deec",
+    "legacy_id": "al-0020",
+    "name": "游",
+    "reading": null,
+    "rating": null,
+    "classification": "純米吟醸・芳醇超辛口",
+    "prefecture": "福井県",
+    "brewery": "吉田酒造",
+    "drank_on": null,
+    "comment": "池袋 方舟にて。評価不明",
+    "created_at": "2026-08-16T03:17:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0020.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "58cccbe3-182a-4b0c-9fbe-329c6c2e23ee",
+    "legacy_id": "al-0019",
+    "name": "竹泉",
+    "reading": "ちくせん",
+    "rating": null,
+    "classification": null,
+    "prefecture": "兵庫県",
+    "brewery": "田治米合名会社",
+    "drank_on": null,
+    "comment": "新宿　酛[もと]⇒移転した。評価不明",
+    "created_at": "2026-08-16T03:16:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0019.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "a4d89e04-9b55-47a2-932c-f1c9a780d837",
+    "legacy_id": "al-0018",
+    "name": "凛峰",
+    "reading": "りんほう",
+    "rating": null,
+    "classification": "純米・山廃/備前雄町/火入れ",
+    "prefecture": "神奈川県",
+    "brewery": "川西屋酒造店",
+    "drank_on": null,
+    "comment": "新宿　酛[もと]⇒移転した。評価不明。2014年",
+    "created_at": "2026-08-16T03:15:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0018.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "fa8fd496-918a-4d23-b14a-335729d8e61d",
+    "legacy_id": "al-0017",
+    "name": "あらま",
+    "reading": null,
+    "rating": null,
+    "classification": "純米・無ろ過生原酒/協会6号酵母",
+    "prefecture": "岩手県",
+    "brewery": "喜久盛酒造",
+    "drank_on": null,
+    "comment": "新宿　酛[もと]⇒移転した。評価不明",
+    "created_at": "2026-08-16T03:14:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0017.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "0009c04d-1cf3-45f5-b833-887e75812e5e",
+    "legacy_id": "al-0015",
+    "name": "ちえびじん",
+    "reading": null,
+    "rating": 3,
+    "classification": "純米・搾りたて・生酒",
+    "prefecture": "大分県",
+    "brewery": "中野酒造",
+    "drank_on": null,
+    "comment": "大門の日本酒専門店 萬亮にて。記憶にないが、確か生酒らしい味わいだったかと。",
+    "created_at": "2026-08-16T03:13:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0015.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      },
+      {
+        "path": "assets/images/al-0016.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "721bb8b5-1a2d-4c5d-bceb-4746ccb0ea99",
+    "legacy_id": "al-0014",
+    "name": "写楽",
+    "reading": null,
+    "rating": null,
+    "classification": "純米吟醸/五百万石",
+    "prefecture": "福島県",
+    "brewery": "宮泉銘醸",
+    "drank_on": null,
+    "comment": "日本酒原価酒場にて。評価不明",
+    "created_at": "2026-08-16T03:12:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0014.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "92bcb993-a253-471d-b698-4aa0d6682ba6",
+    "legacy_id": "al-0013",
+    "name": "澤乃井・亀口酒",
+    "reading": null,
+    "rating": 3,
+    "classification": "純米・大辛口",
+    "prefecture": "東京都",
+    "brewery": "澤乃井酒造",
+    "drank_on": null,
+    "comment": "澤乃井酒造見学にて。",
+    "created_at": "2026-08-16T03:11:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0013.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "352bc688-d356-4f92-92c4-e1089c944896",
+    "legacy_id": "al-0012",
+    "name": "満寿泉",
+    "reading": null,
+    "rating": 5,
+    "classification": "生酒/貴釀酒",
+    "prefecture": "富山県",
+    "brewery": "桝田酒造店",
+    "drank_on": null,
+    "comment": "バルラボ日本酒会にて。糖度が高く、フルーティなジュースのよう。食後酒",
+    "created_at": "2026-08-16T03:10:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0012.jpg",
+        "focus": "right",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "fb8577e3-617a-444a-9c33-88f34f56b6b6",
+    "legacy_id": "al-0011",
+    "name": "澤の花　ひまり",
+    "reading": null,
+    "rating": 2,
+    "classification": "辛口純米",
+    "prefecture": "長野県",
+    "brewery": "伴野酒造",
+    "drank_on": null,
+    "comment": "バルラボ日本酒会にて。",
+    "created_at": "2026-08-16T03:09:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0011.jpg",
+        "focus": "left",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "e37002df-d13e-45d2-abc4-d39e5475594f",
+    "legacy_id": "al-0009",
+    "name": "かんだ光壽【日本酒専門店】",
+    "reading": "こうじゅ",
+    "rating": null,
+    "classification": null,
+    "prefecture": null,
+    "brewery": null,
+    "drank_on": null,
+    "comment": null,
+    "created_at": "2026-08-16T03:08:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0009.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      },
+      {
+        "path": "assets/images/al-0010.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "93a25048-5152-48b3-a8dc-6e5b37458fb4",
+    "legacy_id": "al-0008",
+    "name": "義侠",
+    "reading": null,
+    "rating": 6,
+    "classification": "原酒",
+    "prefecture": "愛知県",
+    "brewery": "山忠本家酒造",
+    "drank_on": null,
+    "comment": "【かんだ光壽】辛口",
+    "created_at": "2026-08-16T03:07:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0008.jpg",
+        "focus": "left",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "cde50662-0582-4c8d-893d-33ad2b907822",
+    "legacy_id": "al-0007",
+    "name": "姿",
+    "reading": null,
+    "rating": 4,
+    "classification": "純米大吟醸/袋吊り瓶囲い",
+    "prefecture": "栃木県",
+    "brewery": "飯沼銘醸",
+    "drank_on": null,
+    "comment": "【かんだ光壽】ちょい飽きる",
+    "created_at": "2026-08-16T03:06:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0007.jpg",
+        "focus": "right",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "45bbb771-306e-429a-8674-6e365cb5633b",
+    "legacy_id": "al-0006",
+    "name": "南",
+    "reading": null,
+    "rating": 6,
+    "classification": "純米大吟醸/無濾過生原酒",
+    "prefecture": "高知県",
+    "brewery": "南酒造場（みなみしゅぞう）",
+    "drank_on": null,
+    "comment": "【かんだ光壽】辛口の大吟醸",
+    "created_at": "2026-08-16T03:05:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0006.jpg",
+        "focus": "left",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "77191f77-b9d5-4402-96dd-2ddee016d827",
+    "legacy_id": "al-0005",
+    "name": "松の寿",
+    "reading": null,
+    "rating": 5,
+    "classification": "純米吟醸/袋吊り瓶囲い",
+    "prefecture": "栃木県",
+    "brewery": "松井酒造",
+    "drank_on": null,
+    "comment": "【かんだ光壽】なし",
+    "created_at": "2026-08-16T03:04:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0005.jpg",
+        "focus": "right",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "e45b2372-5c1c-4af6-a0a4-de3259c19113",
+    "legacy_id": "al-0004",
+    "name": "初亀",
+    "reading": null,
+    "rating": 4,
+    "classification": null,
+    "prefecture": "静岡県",
+    "brewery": "初亀酒造",
+    "drank_on": null,
+    "comment": "【かんだ光壽】ふくよかさあり",
+    "created_at": "2026-08-16T03:03:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0004.jpg",
+        "focus": "left",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "e3e279d7-c9f3-4baa-af12-38900c633117",
+    "legacy_id": "al-0003",
+    "name": "鳳凰美田",
+    "reading": null,
+    "rating": 6,
+    "classification": "生酒/山田錦5割磨き",
+    "prefecture": "栃木県",
+    "brewery": "小林酒造",
+    "drank_on": null,
+    "comment": "【かんだ光壽】艶っぽく、みずみずしい",
+    "created_at": "2026-08-16T03:02:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0003.jpg",
+        "focus": "right",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "f21e7a37-47b5-4d45-9e48-6d3cdfda0819",
+    "legacy_id": "al-0002",
+    "name": "磯自慢",
+    "reading": null,
+    "rating": 5,
+    "classification": "吟醸",
+    "prefecture": "静岡県",
+    "brewery": "磯自慢酒造",
+    "drank_on": null,
+    "comment": "【かんだ光壽】女性らしい。みずみずしい",
+    "created_at": "2026-08-16T03:01:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0002.jpg",
+        "focus": "left",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "d4189234-48e0-4d24-9e34-ac53ea213bda",
+    "legacy_id": "al-0001",
+    "name": "作",
+    "reading": null,
+    "rating": 5,
+    "classification": null,
+    "prefecture": "三重県",
+    "brewery": "清水酒造",
+    "drank_on": null,
+    "comment": "【かんだ光壽】男酒感がある。辛口",
+    "created_at": "2026-08-16T03:00:00+00:00",
+    "updated_at": "2026-12-19T10:21:06.478321+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0001.jpg",
+        "focus": "right",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  }
+]

@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /sake-cellar/admin.html
+Disallow: /sake-cellar/scripts/
 
 Sitemap: https://irielife.github.io/sake-cellar/sitemap.xml

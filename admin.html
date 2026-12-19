@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="ja" translate="no">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>管理画面 | Sake Cellar</title>
+    <meta name="theme-color" content="#f6f5f0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="al-style.css?v=20261219-v3" />
+    <link rel="stylesheet" href="al-admin.css?v=20261219-v3" />
+  </head>
+  <body class="notranslate al-admin">
+    <header class="site-header admin-header">
+      <a class="wordmark" href="./" aria-label="公開ページへ">
+        <span class="wordmark__en">Sake Cellar</span>
+        <span class="wordmark__ja">管理画面</span>
+      </a>
+      <div class="admin-header__side">
+        <span class="admin-user" id="userLabel" hidden></span>
+        <a class="nav-link" href="./" target="_blank" rel="noopener">View Site</a>
+        <button class="nav-link nav-link--button" type="button" id="logoutButton" hidden>Logout</button>
+      </div>
+    </header>
+
+    <!-- ログイン -->
+    <main class="admin-main" id="loginView" hidden>
+      <section class="login">
+        <p class="eyebrow">Admin</p>
+        <h1 class="login__title">ログイン</h1>
+        <p class="login__text">登録済みのメールアドレスを入力すると、ログイン用のリンクが届きます。メールのリンクを開くと、そのまま管理画面に入れます。</p>
+        <form id="loginForm" class="login__form">
+          <label class="field">
+            <span class="field__label">メールアドレス</span>
+            <input type="email" id="loginEmail" required autocomplete="email" inputmode="email" />
+          </label>
+          <button class="btn" type="submit" id="loginSubmit">ログイン用リンクを送る</button>
+        </form>
+        <p class="form-message" id="loginMessage" role="status"></p>
+      </section>
+    </main>
+
+    <!-- 権限なし -->
+    <main class="admin-main" id="deniedView" hidden>
+      <section class="login">
+        <p class="eyebrow">No Access</p>
+        <h1 class="login__title">このアカウントには編集の権限がありません</h1>
+        <p class="login__text">管理者として登録されたアカウントでログインしてください。</p>
+        <button class="btn btn--ghost" type="button" data-logout>ログアウト</button>
+      </section>
+    </main>
+
+    <!-- 一覧 -->
+    <main class="admin-main" id="listView" hidden>
+      <div class="admin-bar">
+        <div>
+          <p class="eyebrow">Records</p>
+          <h1 class="admin-title">記録の一覧 <small id="recordCount"></small></h1>
+        </div>
+        <button class="btn" type="button" id="newButton">＋ 新しく記録する</button>
+      </div>
+      <div class="admin-tools">
+        <label class="search">
+          <span class="visually-hidden">検索</span>
+          <svg class="search__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+          <input type="search" id="adminSearch" placeholder="銘柄・読み方・県名・酒造名で検索" autocomplete="off" />
+        </label>
+        <div class="segmented" role="group" aria-label="公開状態で絞り込み">
+          <button type="button" data-status="all" aria-pressed="true">すべて</button>
+          <button type="button" data-status="published" aria-pressed="false">公開</button>
+          <button type="button" data-status="draft" aria-pressed="false">下書き</button>
+        </div>
+      </div>
+      <p class="notice" id="listNotice" hidden></p>
+      <ul class="record-list" id="recordList" aria-label="記録"></ul>
+      <details class="maintenance">
+        <summary>メンテナンス</summary>
+        <div class="maintenance__body">
+          <p>どの記録にも使われていない写真（保存の途中で止まった時などに残ったもの）を探して削除します。</p>
+          <button class="btn btn--ghost" type="button" id="orphanScan">使われていない写真を探す</button>
+          <p class="form-message" id="orphanMessage" role="status"></p>
+        </div>
+      </details>
+    </main>
+
+    <!-- 編集 -->
+    <main class="admin-main" id="editView" hidden>
+      <div class="admin-bar">
+        <div>
+          <button class="back-link" type="button" id="backButton">‹ 一覧に戻る</button>
+          <h1 class="admin-title" id="editTitle">新しい記録</h1>
+        </div>
+      </div>
+      <p class="notice" id="draftNotice" hidden></p>
+      <form id="editForm" class="edit-form" novalidate>
+        <section class="form-section">
+          <h2 class="form-section__title"><span>Photos</span>写真</h2>
+          <p class="form-hint">1枚目がカードに表示されます。ドラッグか矢印ボタンで順番を変えられます。各写真の「表示位置」で、カードで見せる位置（左寄り・中央・右寄り）を選べます。</p>
+          <ul class="photo-list" id="photoList"></ul>
+          <div class="photo-drop" id="photoDrop">
+            <input type="file" id="photoInput" accept="image/*" multiple />
+            <label for="photoInput">
+              <strong>写真を追加</strong>
+              <small>クリックして選ぶ・ドラッグ＆ドロップ・スマホはカメラ撮影も可</small>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2 class="form-section__title"><span>Details</span>基本情報</h2>
+          <div class="form-grid">
+            <label class="field field--wide">
+              <span class="field__label">銘柄 <em>必須</em></span>
+              <input type="text" id="fName" required maxlength="120" />
+              <span class="field__warn" id="dupWarning" hidden></span>
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">読み方</span>
+              <input type="text" id="fReading" maxlength="120" placeholder="ひらがな" />
+            </label>
+            <div class="field field--wide">
+              <span class="field__label" id="ratingLabel">評価</span>
+              <div class="rating-input" role="radiogroup" aria-labelledby="ratingLabel" id="ratingInput"></div>
+            </div>
+            <label class="field">
+              <span class="field__label">特定名称</span>
+              <input type="text" id="fClass" list="classList" maxlength="120" placeholder="例: 純米吟醸／無濾過生原酒" />
+              <datalist id="classList">
+                <option value="純米大吟醸"></option>
+                <option value="大吟醸"></option>
+                <option value="純米吟醸"></option>
+                <option value="吟醸"></option>
+                <option value="特別純米"></option>
+                <option value="純米"></option>
+                <option value="特別本醸造"></option>
+                <option value="本醸造"></option>
+                <option value="普通酒"></option>
+              </datalist>
+            </label>
+            <label class="field">
+              <span class="field__label">県名</span>
+              <span class="select select--block"><select id="fPref"></select></span>
+            </label>
+            <label class="field">
+              <span class="field__label">酒造名</span>
+              <input type="text" id="fBrewery" list="breweryList" maxlength="120" />
+              <datalist id="breweryList"></datalist>
+            </label>
+            <div class="field">
+              <span class="field__label">飲んだ日</span>
+              <div class="date-row">
+                <input type="date" id="fDate" />
+                <button class="mini-btn" type="button" id="todayButton">今日</button>
+                <button class="mini-btn" type="button" id="clearDateButton">不明</button>
+              </div>
+            </div>
+            <label class="field field--wide">
+              <span class="field__label">コメント</span>
+              <textarea id="fComment" rows="5" maxlength="4000"></textarea>
+            </label>
+          </div>
+        </section>
+
+        <section class="form-section">
+          <h2 class="form-section__title"><span>Status</span>公開設定</h2>
+          <label class="switch">
+            <input type="checkbox" id="fPublished" />
+            <span class="switch__track" aria-hidden="true"></span>
+            <span class="switch__text" id="publishedText">下書き（公開ページには表示しません）</span>
+          </label>
+        </section>
+
+        <div class="edit-actions">
+          <p class="form-message" id="saveMessage" role="status" aria-live="polite"></p>
+          <div class="edit-actions__buttons">
+            <button class="btn btn--danger" type="button" id="deleteButton" hidden>削除</button>
+            <button class="btn btn--ghost" type="button" id="cancelButton">キャンセル</button>
+            <button class="btn" type="submit" id="saveButton">保存する</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
+    <dialog class="confirm" id="confirmDialog">
+      <form method="dialog">
+        <p class="confirm__text" id="confirmText"></p>
+        <div class="confirm__buttons">
+          <button class="btn btn--ghost" value="cancel">やめる</button>
+          <button class="btn btn--danger" value="ok" id="confirmOk">実行する</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
+    <script src="al-config.js?v=20261219-v3"></script>
+    <script src="al-admin.js?v=20261219-v3"></script>
+  </body>
+</html>
