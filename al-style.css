@@ -312,7 +312,7 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
 .detail::backdrop { background: rgba(34, 34, 34, 0.72); }
 .detail[open] { animation: fadeUp 0.5s var(--ease); }
 @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-.detail__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); max-height: calc(100dvh - 48px); }
+.detail__inner { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); grid-template-rows: minmax(0, 1fr); height: calc(100dvh - 48px); max-height: calc(100dvh - 48px); }
 .detail__close {
   position: absolute; top: 12px; right: 12px; z-index: 5; width: 44px; height: 44px; border: 0; background: var(--ink);
 }
@@ -387,9 +387,11 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
   body { font-size: 14px; }
   .hero { grid-template-columns: 1fr; gap: 50px; padding-top: 50px; padding-bottom: 70px; }
   .hero__photo { max-width: 520px; width: 100%; justify-self: center; }
-  .detail__inner { grid-template-columns: 1fr; overflow-y: auto; }
-  .detail__stage { min-height: 50dvh; }
-  .detail__stage img { max-height: 60dvh; }
+  /* 縦1列のときは grid をやめて上から順に積む（grid だと写真の段が高さ0に潰れ、写真が文字に重なる） */
+  .detail__inner { display: block; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .detail__media { min-height: auto; }
+  .detail__stage { flex: none; height: 56dvh; min-height: 260px; }
+  .detail__stage img { position: absolute; inset: 0; height: 100%; max-height: none; }
   .detail__body { overflow: visible; padding: 32px 24px 40px; }
 }
 
