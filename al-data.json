@@ -1072,15 +1072,15 @@
     "id": "af551b76-60c0-4c33-9fd9-52647115052f",
     "legacy_id": "add-20261221-008",
     "name": "萬歳楽 純米吟醸 生酒",
-    "reading": null,
+    "reading": "まんざいらく",
     "rating": 6,
     "classification": "純米吟醸 生酒",
     "prefecture": "石川県",
     "brewery": "小堀酒造店",
     "drank_on": "2022-05-29",
-    "comment": "水のようにスルスル飲める 美味い！！ ほんのり甘いが、甘ったるい感じはない\r\nしつこくなくスッキリしていて瑞々しい。梨系にフルーティ感がボディとしてある。\r\n\r\n【説明】\r\n兵庫県口吉川特A-A地区で育った極上の…\r\n山田錦と自社酵母が生み出す芳醇な香り。やわらかなお米の甘みとあと味のキレが良い、春の爽やかな手取川の流れを感じる純米吟醸生酒です。\r\n\r\n世界の酒蔵 港屋商店にて購入［新宿・みなとや］",
+    "comment": "水のようにスルスル飲める 美味い！！ ほんのり甘いが、甘ったるい感じはない\nしつこくなくスッキリしていて瑞々しい。梨系にフルーティ感がボディとしてある。\n\n【説明】\n兵庫県口吉川特A-A地区で育った極上の…\n山田錦と自社酵母が生み出す芳醇な香り。やわらかなお米の甘みとあと味のキレが良い、春の爽やかな手取川の流れを感じる純米吟醸生酒です。\n\n世界の酒蔵 港屋商店にて購入［新宿・みなとや］",
     "created_at": "2022-05-29T03:00:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-20T04:09:41.992289+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0061.jpg",
@@ -2576,6 +2576,21 @@
     ]
   },
   {
+    "id": "e4bc5453-4144-4a7a-835e-f4c6e0a5b4de",
+    "legacy_id": "add-20261221-048",
+    "name": "三種飲み比べ（積善・喜久酔・瀧自慢）",
+    "reading": null,
+    "rating": null,
+    "classification": "純米",
+    "prefecture": null,
+    "brewery": null,
+    "drank_on": "2021-09-05",
+    "comment": null,
+    "created_at": "2021-09-05T03:01:00+00:00",
+    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "sake_images": []
+  },
+  {
     "id": "bb615df8-01f5-4f72-862c-c19ba4b297c7",
     "legacy_id": "add-20261220-080",
     "name": "いっちょらい",
@@ -2604,43 +2619,6 @@
     ]
   },
   {
-    "id": "e4bc5453-4144-4a7a-835e-f4c6e0a5b4de",
-    "legacy_id": "add-20261221-048",
-    "name": "三種飲み比べ（積善・喜久酔・瀧自慢）",
-    "reading": null,
-    "rating": null,
-    "classification": "純米",
-    "prefecture": null,
-    "brewery": null,
-    "drank_on": "2021-09-05",
-    "comment": null,
-    "created_at": "2021-09-05T03:01:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
-    "sake_images": []
-  },
-  {
-    "id": "9a054065-7043-4a2d-84c2-48e2dac37475",
-    "legacy_id": "add-20261220-079",
-    "name": "花の舞 Abysse",
-    "reading": "はなのまい アビス",
-    "rating": 4,
-    "classification": "生酒",
-    "prefecture": "静岡県",
-    "brewery": "花の舞酒造",
-    "drank_on": "2021-09-05",
-    "comment": "日本酒原価酒蔵にて。\r\nワイン酵母",
-    "created_at": "2021-09-05T03:00:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
-    "sake_images": [
-      {
-        "path": "assets/images/al-0024.jpg",
-        "focus": "center",
-        "source": "site",
-        "sort_order": 0
-      }
-    ]
-  },
-  {
     "id": "d0aa0a72-616d-4fc5-9681-610bd7c7ab6f",
     "legacy_id": "add-20261221-009",
     "name": "十四代",
@@ -2665,6 +2643,28 @@
         "focus": "center",
         "source": "site",
         "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "9a054065-7043-4a2d-84c2-48e2dac37475",
+    "legacy_id": "add-20261220-079",
+    "name": "花の舞 Abysse",
+    "reading": "はなのまい アビス",
+    "rating": 4,
+    "classification": "生酒",
+    "prefecture": "静岡県",
+    "brewery": "花の舞酒造",
+    "drank_on": "2021-09-05",
+    "comment": "日本酒原価酒蔵にて。\r\nワイン酵母",
+    "created_at": "2021-09-05T03:00:00+00:00",
+    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0024.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
       }
     ]
   },
@@ -3017,28 +3017,6 @@
     ]
   },
   {
-    "id": "520a55be-f8fb-4a16-be32-5a30f8c2e22b",
-    "legacy_id": "add-20261220-121",
-    "name": "鼎",
-    "reading": "かなえ",
-    "rating": null,
-    "classification": "純米吟醸",
-    "prefecture": null,
-    "brewery": null,
-    "drank_on": null,
-    "comment": null,
-    "created_at": "2021-09-04T03:00:00+00:00",
-    "updated_at": "2026-12-19T15:37:42.85123+00:00",
-    "sake_images": [
-      {
-        "path": "assets/images/al-0027.jpg",
-        "focus": "center",
-        "source": "site",
-        "sort_order": 0
-      }
-    ]
-  },
-  {
     "id": "1d0e6fc9-752c-485b-a272-56b27ff032e6",
     "legacy_id": "add-20261221-011",
     "name": "彩は",
@@ -3054,6 +3032,28 @@
     "sake_images": [
       {
         "path": "assets/images/al-0065.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "520a55be-f8fb-4a16-be32-5a30f8c2e22b",
+    "legacy_id": "add-20261220-121",
+    "name": "鼎",
+    "reading": "かなえ",
+    "rating": null,
+    "classification": "純米吟醸",
+    "prefecture": null,
+    "brewery": null,
+    "drank_on": null,
+    "comment": null,
+    "created_at": "2021-09-04T03:00:00+00:00",
+    "updated_at": "2026-12-19T15:37:42.85123+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0027.jpg",
         "focus": "center",
         "source": "site",
         "sort_order": 0
@@ -4259,6 +4259,21 @@
     ]
   },
   {
+    "id": "8db5149c-574d-4749-b75c-5b71706b7994",
+    "legacy_id": "add-20261220-102",
+    "name": "南部美人",
+    "reading": null,
+    "rating": 6,
+    "classification": "生原酒",
+    "prefecture": null,
+    "brewery": null,
+    "drank_on": null,
+    "comment": "角打ち 折原商店にて。\r\n冷酒。一番美味い。火入れせず、加水せずの生原酒。アタック感が強いが飲みやすい",
+    "created_at": "2018-01-03T03:00:00+00:00",
+    "updated_at": "2026-12-19T15:37:42.85123+00:00",
+    "sake_images": []
+  },
+  {
     "id": "1d44598e-7b59-4926-8e5f-7d0f61b3b0ec",
     "legacy_id": "add-20261221-031",
     "name": "羽根屋 煌火",
@@ -4285,21 +4300,6 @@
         "sort_order": 1
       }
     ]
-  },
-  {
-    "id": "8db5149c-574d-4749-b75c-5b71706b7994",
-    "legacy_id": "add-20261220-102",
-    "name": "南部美人",
-    "reading": null,
-    "rating": 6,
-    "classification": "生原酒",
-    "prefecture": null,
-    "brewery": null,
-    "drank_on": null,
-    "comment": "角打ち 折原商店にて。\r\n冷酒。一番美味い。火入れせず、加水せずの生原酒。アタック感が強いが飲みやすい",
-    "created_at": "2018-01-03T03:00:00+00:00",
-    "updated_at": "2026-12-19T15:37:42.85123+00:00",
-    "sake_images": []
   },
   {
     "id": "2dc8b07b-4181-4e2b-a8e2-59dc69aee80e",
@@ -4506,7 +4506,7 @@
     "id": "726949eb-726b-4e3e-b045-b2b1d5a6cb16",
     "legacy_id": "add-20261221-052",
     "name": "萬歳楽 石川門",
-    "reading": null,
+    "reading": "まんざいらく　いしかわもん",
     "rating": 4,
     "classification": "純米",
     "prefecture": "石川県",
@@ -4514,7 +4514,7 @@
     "drank_on": "2017-12-14",
     "comment": "少し癖というかコクが強い。…（別アプリの一覧より）",
     "created_at": "2017-12-14T03:02:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-20T04:10:18.431234+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0202.jpg",
