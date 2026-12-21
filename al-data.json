@@ -1,5 +1,155 @@
 [
   {
+    "id": "8502991c-45c0-469a-8174-87a60c2d248a",
+    "legacy_id": null,
+    "name": "花邑",
+    "reading": "はなむら",
+    "rating": 6,
+    "classification": "純米吟醸／雄町50%",
+    "prefecture": "秋田県",
+    "brewery": "両関酒造",
+    "drank_on": "2026-12-21",
+    "comment": "フルーティーでみずみずしい。アフターに酸味がある。フルーティー系の中でも、バランスが良く味わい、深い。うまい！",
+    "created_at": "2026-12-21T14:01:55.534499+00:00",
+    "updated_at": "2026-12-21T14:12:34.776722+00:00",
+    "sake_images": [
+      {
+        "path": "items/8502991c-45c0-469a-8174-87a60c2d248a/a8f009f5-3f3d-4053-ba06-10537a860e31.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 0
+      },
+      {
+        "path": "items/8502991c-45c0-469a-8174-87a60c2d248a/81ae0062-7131-45be-b26e-c0333ee8c79c.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "43344458-54f1-4b23-b307-6d91568d3264",
+    "legacy_id": null,
+    "name": "幻舞　女性杜氏",
+    "reading": "げんぶ",
+    "rating": 6,
+    "classification": "特別純米　無濾過生／山田錦100%",
+    "prefecture": "長野県",
+    "brewery": null,
+    "drank_on": "2026-12-21",
+    "comment": "とろみがあり、フルーティー！果物を丸かじりしてるような感じ。\n貴醸酒の雰囲気に似てる。超絶うまい。\nわがままボディーのギャル。癖になる味わい。\nアフターに余韻があり、良い意味でまとわりつく。",
+    "created_at": "2026-12-21T13:58:10.111506+00:00",
+    "updated_at": "2026-12-21T14:07:49.815642+00:00",
+    "sake_images": [
+      {
+        "path": "items/43344458-54f1-4b23-b307-6d91568d3264/2369e3ce-49de-4dbe-b3f8-570c0f708bf0.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 0
+      },
+      {
+        "path": "items/43344458-54f1-4b23-b307-6d91568d3264/6df8ddc8-189e-4f92-a954-d2dfbc666d47.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "1d1bee0e-7d82-4535-a7c3-63cfcc9b2a1f",
+    "legacy_id": null,
+    "name": "姿　BLACK Impact",
+    "reading": null,
+    "rating": 6,
+    "classification": "純米吟醸／生原酒",
+    "prefecture": "栃木県",
+    "brewery": null,
+    "drank_on": null,
+    "comment": "とても甘くフルーティー。凛とした貴婦人のような立たずまい。うまい！\nその割にアフターはスッキリしている。",
+    "created_at": "2026-12-21T13:52:24.95254+00:00",
+    "updated_at": "2026-12-21T14:08:39.857547+00:00",
+    "sake_images": [
+      {
+        "path": "items/1d1bee0e-7d82-4535-a7c3-63cfcc9b2a1f/4772b623-0c6b-4623-b344-247377ad2142.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 0
+      },
+      {
+        "path": "items/1d1bee0e-7d82-4535-a7c3-63cfcc9b2a1f/08abe739-ca62-4889-9f82-95e90e4b3ce2.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "068d52a5-30bc-4f81-8245-08bc1318605a",
+    "legacy_id": null,
+    "name": "南部美人",
+    "reading": null,
+    "rating": 4,
+    "classification": "純米大吟醸／愛山50%",
+    "prefecture": "岩手県",
+    "brewery": null,
+    "drank_on": "2026-12-21",
+    "comment": "普通にうまいが、今回の精鋭揃いの中では、存在感が薄いかった。でもうまい。",
+    "created_at": "2026-12-21T13:48:49.167359+00:00",
+    "updated_at": "2026-12-21T13:48:49.167359+00:00",
+    "sake_images": [
+      {
+        "path": "items/068d52a5-30bc-4f81-8245-08bc1318605a/5f2c6434-6886-43ca-b783-c6507a98d3a3.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "b0fa4ee5-a818-4280-89a2-11f44a249620",
+    "legacy_id": null,
+    "name": "醸し人九平次　別誂",
+    "reading": "かもしびとくへいじ　べつあつらえ",
+    "rating": 6,
+    "classification": "別誂　2025／山田錦35%",
+    "prefecture": "愛知県",
+    "brewery": null,
+    "drank_on": "2026-12-21",
+    "comment": "洋梨。甘味が強い。甘水のようにグビグビ飲める！アフターに炭酸のような酸味を感じる。超絶フルーティ！今年1番のうまい酒！\n\n0.5合で1670円。\n\n野崎商店にて。",
+    "created_at": "2026-12-21T13:43:56.915785+00:00",
+    "updated_at": "2026-12-21T13:46:19.550054+00:00",
+    "sake_images": [
+      {
+        "path": "items/b0fa4ee5-a818-4280-89a2-11f44a249620/39001650-2e28-477f-bc3b-ad450b2f7123.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "478fcea1-0b52-4b89-9298-7bf0100ee63c",
+    "legacy_id": null,
+    "name": "辻善兵衛 下野杜氏",
+    "reading": "つじぜんべい",
+    "rating": 5,
+    "classification": "純米吟醸　槽口直汲み　生／雄町",
+    "prefecture": "栃木県",
+    "brewery": null,
+    "drank_on": "2026-12-21",
+    "comment": "アタックは強いが、中域の広がり、ふゆよかさがあり包容力を感じる。苦味渋みがあるのも味わい深い。これは美味い！日本酒の醍醐味。\n\n野崎商店にて。",
+    "created_at": "2026-12-21T13:37:31.115803+00:00",
+    "updated_at": "2026-12-21T14:10:22.040349+00:00",
+    "sake_images": [
+      {
+        "path": "items/478fcea1-0b52-4b89-9298-7bf0100ee63c/5ffe1213-833b-4798-acd6-aa5c0efe94de.jpg",
+        "focus": "center",
+        "source": "storage",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
     "id": "4ab45d75-f434-464e-a1de-041cdc141400",
     "legacy_id": "al-0023",
     "name": "中乗さん",
@@ -1143,7 +1293,7 @@
   {
     "id": "ff6fb273-bfb5-4d0c-b8af-8c7742e877ae",
     "legacy_id": "add-20261221-036",
-    "name": "南部美人 純米吟醸 生酒",
+    "name": "南部美人",
     "reading": null,
     "rating": null,
     "classification": "純米吟醸 生酒",
@@ -1152,7 +1302,7 @@
     "drank_on": "2022-01-29",
     "comment": null,
     "created_at": "2022-01-29T03:01:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-21T14:14:56.088815+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0101.jpg",
@@ -2513,6 +2663,28 @@
     "sake_images": [
       {
         "path": "assets/images/al-0175.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
+      }
+    ]
+  },
+  {
+    "id": "88a537fc-30c5-4716-b526-43f4edf4202c",
+    "legacy_id": "add-20261220-083",
+    "name": "菊姫",
+    "reading": null,
+    "rating": 3,
+    "classification": "純米",
+    "prefecture": "石川県",
+    "brewery": "菊姫",
+    "drank_on": "2021-09-05",
+    "comment": "日本酒原価酒蔵にて。\nおそらく山廃仕込みの純米だった気が。",
+    "created_at": "2021-09-05T03:04:00+00:00",
+    "updated_at": "2026-12-21T14:23:39.193717+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0026.jpg",
         "focus": "center",
         "source": "site",
         "sort_order": 0
@@ -4118,6 +4290,21 @@
     "sake_images": []
   },
   {
+    "id": "be176c73-f87d-46be-a46c-a61c27f34062",
+    "legacy_id": "add-20261220-108",
+    "name": "鍋島",
+    "reading": null,
+    "rating": 4,
+    "classification": null,
+    "prefecture": "佐賀県",
+    "brewery": null,
+    "drank_on": null,
+    "comment": "角打ち 酒の大枡にて。\n米の旨み、飲みやすい。キリッと辛口。正直思ってたより大したことなかった。\n\n【参考：「実在ゲキウマ地酒日記」より】\n鍋島〈純米吟醸・五百万石かな？〉佐賀県・富久千代酒造\n甘い。村祐や山間系。しかもぜんぜんベタベタしてない甘さ。吟醸香豊富というわけではないが米のおいしさは十二分に出てる",
+    "created_at": "2018-01-04T03:05:00+00:00",
+    "updated_at": "2026-12-21T14:23:48.225977+00:00",
+    "sake_images": []
+  },
+  {
     "id": "edeb5c73-656d-4349-a866-88e8c118d3a8",
     "legacy_id": "add-20261220-107",
     "name": "万寿",
@@ -4259,21 +4446,6 @@
     ]
   },
   {
-    "id": "8db5149c-574d-4749-b75c-5b71706b7994",
-    "legacy_id": "add-20261220-102",
-    "name": "南部美人",
-    "reading": null,
-    "rating": 6,
-    "classification": "生原酒",
-    "prefecture": null,
-    "brewery": null,
-    "drank_on": null,
-    "comment": "角打ち 折原商店にて。\r\n冷酒。一番美味い。火入れせず、加水せずの生原酒。アタック感が強いが飲みやすい",
-    "created_at": "2018-01-03T03:00:00+00:00",
-    "updated_at": "2026-12-19T15:37:42.85123+00:00",
-    "sake_images": []
-  },
-  {
     "id": "1d44598e-7b59-4926-8e5f-7d0f61b3b0ec",
     "legacy_id": "add-20261221-031",
     "name": "羽根屋 煌火",
@@ -4300,6 +4472,21 @@
         "sort_order": 1
       }
     ]
+  },
+  {
+    "id": "8db5149c-574d-4749-b75c-5b71706b7994",
+    "legacy_id": "add-20261220-102",
+    "name": "南部美人",
+    "reading": null,
+    "rating": 6,
+    "classification": "生原酒",
+    "prefecture": null,
+    "brewery": null,
+    "drank_on": null,
+    "comment": "角打ち 折原商店にて。\r\n冷酒。一番美味い。火入れせず、加水せずの生原酒。アタック感が強いが飲みやすい",
+    "created_at": "2018-01-03T03:00:00+00:00",
+    "updated_at": "2026-12-19T15:37:42.85123+00:00",
+    "sake_images": []
   },
   {
     "id": "2dc8b07b-4181-4e2b-a8e2-59dc69aee80e",
