@@ -21,6 +21,21 @@
   }));
   const fold = (s) => String(s ?? "").normalize("NFKC").toLowerCase().replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60)).replace(/\s+/g, "");
 
+  // ブラウザに残った古い管理画面が表示されたときは、最新版に読み直す（GitHub Pages は最大10分ほど古い画面が残る）
+  const ownVersion = /\bv=([\w-]+)/.exec(document.currentScript?.src || "")?.[1];
+  const refreshIfOld = async () => {
+    if (!ownVersion || /access_token|error_description/.test(location.hash)) return;
+    try {
+      const res = await fetch(location.pathname, { cache: "reload" }); // 一時保存の中身も最新に置き換わる
+      if (!res.ok) return;
+      const latest = /al-admin\.js\?v=([\w-]+)/.exec(await res.text())?.[1];
+      if (!latest || latest === ownVersion || state.dirty) return;
+      if (sessionStorage.getItem("al-admin-refreshed") === latest) return; // 繰り返し防止
+      sessionStorage.setItem("al-admin-refreshed", latest);
+      location.reload();
+    } catch { /* 確認できないときはそのまま使う */ }
+  };
+
   if (!window.supabase || !CONFIG.supabaseUrl) {
     document.body.insertAdjacentHTML("beforeend", `<p class="notice" style="margin:40px">設定または通信ライブラリを読み込めませんでした。再読み込みしてください。</p>`);
     return;
@@ -910,6 +925,7 @@
   });
 
   // ---------- 起動 ----------
+  refreshIfOld();
   buildStaticInputs();
   bindAuth();
   bindList();
