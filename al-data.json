@@ -2682,30 +2682,6 @@
     ]
   },
   {
-    "id": "128d38ab-b130-4414-a553-dae72b5e4e91",
-    "legacy_id": "add-20261220-003",
-    "name": "不老泉",
-    "reading": "ふろうせん",
-    "rating": 5,
-    "classification": "山廃純米吟醸",
-    "rice": null,
-    "prefecture": "滋賀県",
-    "brewery": null,
-    "drank_on": "2018-10-06",
-    "place": "新宿 酛",
-    "comment": "新宿立ち飲み屋 新宿・酛にて。\r\n山廃なのに飲みやすい。",
-    "created_at": "2021-09-11T03:00:00+00:00",
-    "updated_at": "2026-12-23T03:03:02.068575+00:00",
-    "sake_images": [
-      {
-        "path": "assets/images/al-0125.jpg",
-        "focus": "center",
-        "source": "site",
-        "sort_order": 0
-      }
-    ]
-  },
-  {
     "id": "4f90c739-3ca1-47fa-933a-f15f987c3ab5",
     "legacy_id": "add-20261221-012",
     "name": "新政 No.6",
@@ -2732,6 +2708,30 @@
         "focus": "center",
         "source": "site",
         "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "128d38ab-b130-4414-a553-dae72b5e4e91",
+    "legacy_id": "add-20261220-003",
+    "name": "不老泉",
+    "reading": "ふろうせん",
+    "rating": 5,
+    "classification": "山廃純米吟醸",
+    "rice": null,
+    "prefecture": "滋賀県",
+    "brewery": null,
+    "drank_on": "2018-10-06",
+    "place": "新宿 酛",
+    "comment": "新宿立ち飲み屋 新宿・酛にて。\r\n山廃なのに飲みやすい。",
+    "created_at": "2021-09-11T03:00:00+00:00",
+    "updated_at": "2026-12-23T03:03:02.068575+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0125.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
       }
     ]
   },
@@ -3045,30 +3045,6 @@
     ]
   },
   {
-    "id": "9a054065-7043-4a2d-84c2-48e2dac37475",
-    "legacy_id": "add-20261220-079",
-    "name": "花の舞 Abysse",
-    "reading": "はなのまい アビス",
-    "rating": 4,
-    "classification": "生酒",
-    "rice": null,
-    "prefecture": "静岡県",
-    "brewery": "花の舞酒造",
-    "drank_on": "2021-09-05",
-    "place": "日本酒原価酒蔵",
-    "comment": "日本酒原価酒蔵にて。\r\nワイン酵母",
-    "created_at": "2021-09-05T03:00:00+00:00",
-    "updated_at": "2026-12-23T03:03:02.068575+00:00",
-    "sake_images": [
-      {
-        "path": "assets/images/al-0024.jpg",
-        "focus": "center",
-        "source": "site",
-        "sort_order": 0
-      }
-    ]
-  },
-  {
     "id": "d0aa0a72-616d-4fc5-9681-610bd7c7ab6f",
     "legacy_id": "add-20261221-009",
     "name": "十四代",
@@ -3095,6 +3071,30 @@
         "focus": "center",
         "source": "site",
         "sort_order": 1
+      }
+    ]
+  },
+  {
+    "id": "9a054065-7043-4a2d-84c2-48e2dac37475",
+    "legacy_id": "add-20261220-079",
+    "name": "花の舞 Abysse",
+    "reading": "はなのまい アビス",
+    "rating": 4,
+    "classification": "生酒",
+    "rice": null,
+    "prefecture": "静岡県",
+    "brewery": "花の舞酒造",
+    "drank_on": "2021-09-05",
+    "place": "日本酒原価酒蔵",
+    "comment": "日本酒原価酒蔵にて。\r\nワイン酵母",
+    "created_at": "2021-09-05T03:00:00+00:00",
+    "updated_at": "2026-12-23T03:03:02.068575+00:00",
+    "sake_images": [
+      {
+        "path": "assets/images/al-0024.jpg",
+        "focus": "center",
+        "source": "site",
+        "sort_order": 0
       }
     ]
   },
@@ -3886,10 +3886,10 @@
     "prefecture": "長崎県",
     "brewery": "杵の川",
     "drank_on": "2019-08-09",
-    "place": null,
+    "place": "長崎の料亭",
     "comment": "長崎の料亭にて（寒山水と同じ日の写真から推定）。",
     "created_at": "2019-08-09T03:03:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0088.jpg",
@@ -3910,10 +3910,10 @@
     "prefecture": "新潟県",
     "brewery": "吉乃川",
     "drank_on": "2019-08-09",
-    "place": null,
+    "place": "長崎の料亭",
     "comment": "長崎の料亭にて（寒山水と同じ日の写真から推定）。",
     "created_at": "2019-08-09T03:02:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0087.jpg",
@@ -3934,10 +3934,10 @@
     "prefecture": "秋田県",
     "brewery": "浅舞酒造",
     "drank_on": "2019-08-09",
-    "place": null,
+    "place": "長崎の料亭",
     "comment": "長崎の料亭にて（寒山水と同じ日の写真から推定）。",
     "created_at": "2019-08-09T03:01:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0086.jpg",
@@ -3958,10 +3958,10 @@
     "prefecture": "長崎県",
     "brewery": "今里酒造",
     "drank_on": "2019-08-09",
-    "place": null,
+    "place": "長崎の料亭",
     "comment": "長崎の料亭にて（寒山水と同じ日の写真から推定）。",
     "created_at": "2019-08-09T03:00:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0085.jpg",
@@ -4282,10 +4282,10 @@
     "prefecture": "栃木県",
     "brewery": "片山酒造",
     "drank_on": "2019-04-12",
-    "place": null,
+    "place": "片山酒造",
     "comment": "片山酒造にて（同じ日の写真から推定）。",
     "created_at": "2019-04-12T03:01:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0084.jpg",
@@ -4478,10 +4478,10 @@
     "prefecture": "鳥取県",
     "brewery": "山根酒造場",
     "drank_on": "2018-03-31",
-    "place": null,
+    "place": "池袋 酒菜家",
     "comment": "池袋 酒菜家にて（同じ日の写真から推定）。",
     "created_at": "2018-03-31T03:00:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0072.jpg",
@@ -4508,10 +4508,10 @@
     "prefecture": "新潟県",
     "brewery": "北雪酒造",
     "drank_on": "2018-03-24",
-    "place": null,
+    "place": "池袋 方舟",
     "comment": "池袋 方舟にて（同じ日の写真から推定）。",
     "created_at": "2018-03-24T03:01:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0076.jpg",
@@ -4532,10 +4532,10 @@
     "prefecture": "長野県",
     "brewery": "宮坂醸造",
     "drank_on": "2018-03-24",
-    "place": null,
+    "place": "池袋 方舟",
     "comment": "池袋 方舟にて（同じ日の写真から推定）。",
     "created_at": "2018-03-24T03:00:00+00:00",
-    "updated_at": "2026-12-20T02:27:31.263387+00:00",
+    "updated_at": "2026-12-23T03:06:12.894865+00:00",
     "sake_images": [
       {
         "path": "assets/images/al-0074.jpg",
@@ -4844,23 +4844,6 @@
     ]
   },
   {
-    "id": "8db5149c-574d-4749-b75c-5b71706b7994",
-    "legacy_id": "add-20261220-102",
-    "name": "南部美人",
-    "reading": null,
-    "rating": 6,
-    "classification": "生原酒",
-    "rice": null,
-    "prefecture": null,
-    "brewery": null,
-    "drank_on": null,
-    "place": "折原商店",
-    "comment": "角打ち 折原商店にて。\r\n冷酒。一番美味い。火入れせず、加水せずの生原酒。アタック感が強いが飲みやすい",
-    "created_at": "2018-01-03T03:00:00+00:00",
-    "updated_at": "2026-12-23T03:03:02.068575+00:00",
-    "sake_images": []
-  },
-  {
     "id": "1d44598e-7b59-4926-8e5f-7d0f61b3b0ec",
     "legacy_id": "add-20261221-031",
     "name": "羽根屋 煌火",
@@ -4889,6 +4872,23 @@
         "sort_order": 1
       }
     ]
+  },
+  {
+    "id": "8db5149c-574d-4749-b75c-5b71706b7994",
+    "legacy_id": "add-20261220-102",
+    "name": "南部美人",
+    "reading": null,
+    "rating": 6,
+    "classification": "生原酒",
+    "rice": null,
+    "prefecture": null,
+    "brewery": null,
+    "drank_on": null,
+    "place": "折原商店",
+    "comment": "角打ち 折原商店にて。\r\n冷酒。一番美味い。火入れせず、加水せずの生原酒。アタック感が強いが飲みやすい",
+    "created_at": "2018-01-03T03:00:00+00:00",
+    "updated_at": "2026-12-23T03:03:02.068575+00:00",
+    "sake_images": []
   },
   {
     "id": "2dc8b07b-4181-4e2b-a8e2-59dc69aee80e",
