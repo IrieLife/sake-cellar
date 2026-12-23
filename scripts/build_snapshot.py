@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://irielife.github.io/sake-cellar/"
 JST = timezone(timedelta(hours=9))
 SELECT = (
-    "id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,comment,"
+    "id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,place,comment,"
     "created_at,updated_at,sake_images(sort_order,source,path,focus)"
 )
 
@@ -90,6 +90,8 @@ def build_jsonld(cfg: dict, items: list) -> str:
             thing["image"] = image_url(cfg, it["sake_images"][0])
         if it.get("rice"):
             props.insert(3, {"@type": "PropertyValue", "name": "酒米", "value": it["rice"]})
+        if it.get("place"):
+            props.append({"@type": "PropertyValue", "name": "飲んだ場所", "value": it["place"]})
         thing["additionalProperty"] = props
         elements.append({"@type": "ListItem", "position": pos, "item": thing})
 

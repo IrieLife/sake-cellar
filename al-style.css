@@ -345,6 +345,8 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
 .data-table td:nth-child(2) { min-width: 7em; }
 .data-table td:nth-child(4) { min-width: 8.5em; }
 .data-table td:nth-child(5), .data-table td:nth-child(6) { min-width: 5.5em; }
+.data-table td:nth-child(8) { min-width: 8em; }
+.data-table .cell-place { display: block; color: var(--text-sub); }
 .data-table td:last-child { min-width: 230px; color: var(--text-sub); }
 .data-table .muted { color: var(--text-muted); }
 

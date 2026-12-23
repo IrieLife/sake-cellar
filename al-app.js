@@ -62,6 +62,7 @@
         prefecture: raw.prefecture || "",
         brewery: raw.brewery || "",
         drankOn: raw.drank_on || "",
+        place: raw.place || "",
         comment: raw.comment || "",
         createdAt: raw.created_at || "",
         images,
@@ -81,6 +82,7 @@
       prefecture: unknown(raw.prefecture),
       brewery: unknown(raw.brewery),
       drankOn: raw.drankDate || "",
+      place: "",
       comment: raw.comment || "",
       createdAt: "",
       images: paths.map((p) => ({ url: p, focus: "center" })),
@@ -249,7 +251,7 @@
   const matchesSearch = (it) => {
     const words = fold(state.search).split(/\s+/).filter(Boolean);
     if (!words.length) return true;
-    const hay = fold([it.name, it.reading, it.classification, it.rice, it.prefecture, it.brewery, it.comment, formatDate(it.drankOn), starsText(it.rating)].join(" "));
+    const hay = fold([it.name, it.reading, it.classification, it.rice, it.prefecture, it.brewery, it.place, it.comment, formatDate(it.drankOn), starsText(it.rating)].join(" "));
     return words.every((w) => hay.includes(w));
   };
 
@@ -307,7 +309,7 @@
       <td>${esc(it.rice)}</td>
       <td>${orUnknown(it.prefecture)}</td>
       <td>${orUnknown(it.brewery)}</td>
-      <td>${it.drankOn ? esc(formatDate(it.drankOn)) : `<span class="muted">未設定</span>`}</td>
+      <td>${it.drankOn ? esc(formatDate(it.drankOn)) : `<span class="muted">未設定</span>`}${it.place ? `<span class="cell-place">${esc(it.place)}</span>` : ""}</td>
       <td>${it.comment ? esc(it.comment) : `<span class="muted">-</span>`}</td>
     </tr>`;
 
@@ -559,6 +561,7 @@
         <div><dt>特定名称</dt><dd>${orUnknown(it.classification)}</dd></div>
         ${it.rice ? `<div><dt>酒米</dt><dd>${esc(it.rice)}</dd></div>` : ""}
         <div><dt>飲んだ日</dt><dd>${it.drankOn ? esc(formatDate(it.drankOn)) : `<span class="muted">未設定</span>`}</dd></div>
+        ${it.place ? `<div><dt>飲んだ場所</dt><dd>${esc(it.place)}</dd></div>` : ""}
       </dl>
       <section class="detail__comment">
         <h3>Comment</h3>
@@ -656,7 +659,7 @@
 
   const fetchLive = async () => {
     if (!CONFIG.supabaseUrl || !CONFIG.publishableKey) throw new Error("not configured");
-    const select = "id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,comment,created_at,sake_images(sort_order,source,path,focus)";
+    const select = "id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,place,comment,created_at,sake_images(sort_order,source,path,focus)";
     const url = `${CONFIG.supabaseUrl}/rest/v1/sakes?select=${select}&is_published=eq.true&order=created_at.desc`;
     const res = await withTimeout(fetch(url, { headers: { apikey: CONFIG.publishableKey, Accept: "application/json" } }), 8000);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

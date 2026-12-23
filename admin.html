@@ -166,6 +166,11 @@
                 <button class="mini-btn" type="button" id="clearDateButton">不明</button>
               </div>
             </div>
+            <label class="field">
+              <span class="field__label">飲んだ場所</span>
+              <input type="text" id="fPlace" list="placeList" maxlength="120" placeholder="例: 野崎商店、自宅、帰省先" />
+              <datalist id="placeList"></datalist>
+            </label>
             <label class="field field--wide">
               <span class="field__label">コメント</span>
               <textarea id="fComment" rows="5" maxlength="4000"></textarea>
@@ -298,6 +303,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script src="al-config.js?v=20261219-v3"></script>
-    <script src="al-admin.js?v=20261223-v10"></script>
+    <script src="al-admin.js?v=20261223-v11"></script>
   </body>
 </html>
