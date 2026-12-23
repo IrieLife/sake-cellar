@@ -81,7 +81,7 @@ button { cursor: pointer; }
   gap: 24px;
   padding: 24px var(--gutter) 0;
 }
-.wordmark { display: inline-flex; flex-direction: column; gap: 4px; line-height: 1; }
+.wordmark { flex: none; white-space: nowrap; display: inline-flex; flex-direction: column; gap: 4px; line-height: 1; }
 .wordmark__en { font-family: var(--font-en); font-size: 26px; font-weight: 500; letter-spacing: 0.12em; color: var(--ink); }
 .wordmark__ja { font-size: 11px; letter-spacing: 0.3em; color: var(--text-muted); font-weight: 500; }
 .site-nav { display: flex; gap: 16px; }
@@ -331,7 +331,7 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
 
 /* ---------- Table ---------- */
 .table-wrap { overflow-x: auto; border-top: 1px solid var(--ink); -webkit-overflow-scrolling: touch; }
-.data-table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 13px; line-height: 1.7; letter-spacing: 0.05em; }
+.data-table { width: 100%; min-width: 1060px; border-collapse: collapse; font-size: 13px; line-height: 1.7; letter-spacing: 0.05em; }
 .data-table th {
   padding: 14px 12px; text-align: left; white-space: nowrap; font-weight: 700; color: var(--ink);
   border-bottom: 1px solid var(--line-strong); font-size: 12px;
@@ -342,7 +342,10 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
 .data-table tbody tr:hover { background: var(--accent-soft); }
 .data-table td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
 .data-table td:nth-child(3) { white-space: nowrap; }
-.data-table td:last-child { min-width: 260px; color: var(--text-sub); }
+.data-table td:nth-child(2) { min-width: 7em; }
+.data-table td:nth-child(4) { min-width: 8.5em; }
+.data-table td:nth-child(5), .data-table td:nth-child(6) { min-width: 5.5em; }
+.data-table td:last-child { min-width: 230px; color: var(--text-sub); }
 .data-table .muted { color: var(--text-muted); }
 
 /* ---------- Detail dialog ---------- */
@@ -441,9 +444,11 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
   body { font-size: 13px; line-height: 1.87; }
   html { scroll-padding-top: 150px; }
   .site-header { padding-top: 16px; }
-  .wordmark__en { font-size: 21px; }
-  .nav-link { font-size: 15px; padding: 5px 4px; }
-  .site-nav { gap: 8px; }
+  .site-header { gap: 12px; }
+  .wordmark__en { font-size: 19px; letter-spacing: 0.08em; }
+  .wordmark__ja { font-size: 10px; letter-spacing: 0.25em; }
+  .nav-link { font-size: 14px; padding: 8px 4px; letter-spacing: 0.04em; }
+  .site-nav { gap: 4px; }
   .hero { padding-top: 40px; padding-bottom: 50px; gap: 40px; }
   .hero h1 { font-size: clamp(26px, 7.4vw, 34px); margin-bottom: 20px; }
   .hero__lead { margin-bottom: 32px; }

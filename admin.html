@@ -129,7 +129,7 @@
               <span class="field__label" id="ratingLabel">評価</span>
               <div class="rating-input" role="radiogroup" aria-labelledby="ratingLabel" id="ratingInput"></div>
             </div>
-            <label class="field">
+            <label class="field field--wide">
               <span class="field__label">特定名称</span>
               <input type="text" id="fClass" list="classList" maxlength="120" placeholder="例: 純米吟醸／無濾過生原酒" />
               <datalist id="classList">
@@ -143,6 +143,11 @@
                 <option value="本醸造"></option>
                 <option value="普通酒"></option>
               </datalist>
+            </label>
+            <label class="field field--wide">
+              <span class="field__label">酒米</span>
+              <input type="text" id="fRice" list="riceList" maxlength="120" placeholder="例: 雄町50%" />
+              <datalist id="riceList"></datalist>
             </label>
             <label class="field">
               <span class="field__label">県名</span>
@@ -293,6 +298,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script src="al-config.js?v=20261219-v3"></script>
-    <script src="al-admin.js?v=20261223-v9"></script>
+    <script src="al-admin.js?v=20261223-v10"></script>
   </body>
 </html>

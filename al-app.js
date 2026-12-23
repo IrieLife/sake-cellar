@@ -58,6 +58,7 @@
         reading: raw.reading || "",
         rating: Number(raw.rating) || 0,
         classification: raw.classification || "",
+        rice: raw.rice || "",
         prefecture: raw.prefecture || "",
         brewery: raw.brewery || "",
         drankOn: raw.drank_on || "",
@@ -76,6 +77,7 @@
       reading: raw.reading || "",
       rating: Number(raw.rating) || 0,
       classification: unknown(raw.type),
+      rice: "",
       prefecture: unknown(raw.prefecture),
       brewery: unknown(raw.brewery),
       drankOn: raw.drankDate || "",
@@ -247,7 +249,7 @@
   const matchesSearch = (it) => {
     const words = fold(state.search).split(/\s+/).filter(Boolean);
     if (!words.length) return true;
-    const hay = fold([it.name, it.reading, it.classification, it.prefecture, it.brewery, it.comment, formatDate(it.drankOn), starsText(it.rating)].join(" "));
+    const hay = fold([it.name, it.reading, it.classification, it.rice, it.prefecture, it.brewery, it.comment, formatDate(it.drankOn), starsText(it.rating)].join(" "));
     return words.every((w) => hay.includes(w));
   };
 
@@ -281,7 +283,7 @@
         <button class="card__link" type="button" data-open="${esc(it.key)}" aria-label="${esc(it.name)}の詳細を見る"></button>
         <figure class="card__photo">${photo}${it.images.length > 1 ? `<span class="card__count">${it.images.length} photos</span>` : ""}</figure>
         <div class="card__meta">
-          <span class="tag">${esc(it.classification || "特定名称 不明")}</span>
+          <span class="tag">${esc([it.classification, it.rice].filter(Boolean).join("／") || "特定名称 不明")}</span>
           ${starsHtml(it.rating)}
         </div>
         <h3 class="card__name">${esc(it.name || "名称未設定")}</h3>
@@ -302,6 +304,7 @@
       <td>${it.reading ? esc(it.reading) : `<span class="muted">-</span>`}</td>
       <td>${starsHtml(it.rating)}</td>
       <td>${orUnknown(it.classification)}</td>
+      <td>${esc(it.rice)}</td>
       <td>${orUnknown(it.prefecture)}</td>
       <td>${orUnknown(it.brewery)}</td>
       <td>${it.drankOn ? esc(formatDate(it.drankOn)) : `<span class="muted">未設定</span>`}</td>
@@ -554,6 +557,7 @@
         <div><dt>県名</dt><dd>${orUnknown(it.prefecture)}</dd></div>
         <div><dt>酒造名</dt><dd>${orUnknown(it.brewery)}</dd></div>
         <div><dt>特定名称</dt><dd>${orUnknown(it.classification)}</dd></div>
+        ${it.rice ? `<div><dt>酒米</dt><dd>${esc(it.rice)}</dd></div>` : ""}
         <div><dt>飲んだ日</dt><dd>${it.drankOn ? esc(formatDate(it.drankOn)) : `<span class="muted">未設定</span>`}</dd></div>
       </dl>
       <section class="detail__comment">
@@ -652,7 +656,7 @@
 
   const fetchLive = async () => {
     if (!CONFIG.supabaseUrl || !CONFIG.publishableKey) throw new Error("not configured");
-    const select = "id,legacy_id,name,reading,rating,classification,prefecture,brewery,drank_on,comment,created_at,sake_images(sort_order,source,path,focus)";
+    const select = "id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,comment,created_at,sake_images(sort_order,source,path,focus)";
     const url = `${CONFIG.supabaseUrl}/rest/v1/sakes?select=${select}&is_published=eq.true&order=created_at.desc`;
     const res = await withTimeout(fetch(url, { headers: { apikey: CONFIG.publishableKey, Accept: "application/json" } }), 8000);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);

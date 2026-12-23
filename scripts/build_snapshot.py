@@ -2,7 +2,7 @@
 
 - al-data.json      : Supabase 停止・通信エラー時に公開ページが代わりに表示するデータ
 - index.html        : <!-- AL:JSONLD:... --> と <!-- AL:NOSCRIPT:... --> の間（構造化データ・JS なしの一覧）
-- sitemap.xml       : 最終更新日
+- sitemap.xml       : 最終更新日と、読み物（notes/ の HTML）の一覧。ページを足せば自動で載る
 
 GitHub Actions（.github/workflows/snapshot.yml）から毎日実行する。手元でも実行できる:
   python scripts/build_snapshot.py
@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = "https://irielife.github.io/sake-cellar/"
 JST = timezone(timedelta(hours=9))
 SELECT = (
-    "id,legacy_id,name,reading,rating,classification,prefecture,brewery,drank_on,comment,"
+    "id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,comment,"
     "created_at,updated_at,sake_images(sort_order,source,path,focus)"
 )
 
@@ -88,6 +88,8 @@ def build_jsonld(cfg: dict, items: list) -> str:
             thing["description"] = it["comment"]
         if it["sake_images"]:
             thing["image"] = image_url(cfg, it["sake_images"][0])
+        if it.get("rice"):
+            props.insert(3, {"@type": "PropertyValue", "name": "酒米", "value": it["rice"]})
         thing["additionalProperty"] = props
         elements.append({"@type": "ListItem", "position": pos, "item": thing})
 
@@ -148,6 +150,24 @@ def replace_block(text: str, name: str, content: str) -> str:
     return pattern.sub(lambda m: f"{m.group(1)}\n{content}\n{m.group(3)}", text)
 
 
+def build_sitemap(lastmod: str) -> str:
+    """トップと読み物のページ一覧。読み物の更新日は各ページの article:modified_time から読む。"""
+    pages = [(SITE_URL, lastmod, "weekly", "1.0")]
+    for path in sorted((ROOT / "notes").glob("*.html")):
+        m = re.search(r'article:modified_time" content="(\d{4}-\d{2}-\d{2})', path.read_text(encoding="utf-8"))
+        name = "" if path.name == "index.html" else path.name
+        pages.append((f"{SITE_URL}notes/{name}", m.group(1) if m else lastmod, "monthly", "0.6"))
+    rows = "".join(
+        f"  <url>\n    <loc>{loc}</loc>\n    <lastmod>{mod}</lastmod>\n"
+        f"    <changefreq>{freq}</changefreq>\n    <priority>{prio}</priority>\n  </url>\n"
+        for loc, mod, freq, prio in pages
+    )
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows + "</urlset>\n"
+    )
+
+
 def write_if_changed(path: Path, text: str) -> bool:
     old = path.read_text(encoding="utf-8") if path.exists() else None
     if old == text:
@@ -176,23 +196,11 @@ def main() -> int:
     if write_if_changed(index_path, index):
         changed.append("index.html")
 
-    if changed:
-        dates = [it.get("updated_at") or it.get("created_at") or "" for it in items]
-        latest = max(dates) if any(dates) else ""
-        lastmod = latest[:10] if latest else datetime.now(JST).strftime("%Y-%m-%d")
-        sitemap = (
-            '<?xml version="1.0" encoding="UTF-8"?>\n'
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-            "  <url>\n"
-            f"    <loc>{SITE_URL}</loc>\n"
-            f"    <lastmod>{lastmod}</lastmod>\n"
-            "    <changefreq>weekly</changefreq>\n"
-            "    <priority>1.0</priority>\n"
-            "  </url>\n"
-            "</urlset>\n"
-        )
-        if write_if_changed(ROOT / "sitemap.xml", sitemap):
-            changed.append("sitemap.xml")
+    dates = [it.get("updated_at") or it.get("created_at") or "" for it in items]
+    latest = max(dates) if any(dates) else ""
+    lastmod = latest[:10] if latest else datetime.now(JST).strftime("%Y-%m-%d")
+    if write_if_changed(ROOT / "sitemap.xml", build_sitemap(lastmod)):
+        changed.append("sitemap.xml")
 
     print(f"公開中 {len(items)} 件。更新: {', '.join(changed) if changed else 'なし'}")
     return 0

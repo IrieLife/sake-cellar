@@ -10,6 +10,7 @@
   const QUALITY = 0.82;
   const DRAFT_KEY = "al-admin-draft-v1";
   const PREFS = ["北海道", "青森県", "岩手県", "宮城県", "秋田県", "山形県", "福島県", "茨城県", "栃木県", "群馬県", "埼玉県", "千葉県", "東京都", "神奈川県", "新潟県", "富山県", "石川県", "福井県", "山梨県", "長野県", "岐阜県", "静岡県", "愛知県", "三重県", "滋賀県", "京都府", "大阪府", "兵庫県", "奈良県", "和歌山県", "鳥取県", "島根県", "岡山県", "広島県", "山口県", "徳島県", "香川県", "愛媛県", "高知県", "福岡県", "佐賀県", "長崎県", "熊本県", "大分県", "宮崎県", "鹿児島県", "沖縄県"];
+  const COMMON_RICE = ["山田錦", "雄町", "五百万石", "美山錦", "出羽燦々", "愛山"];
   const FOCUS_LABEL = { left: "左", center: "中", right: "右" };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -158,7 +159,7 @@
   const loadRecords = async () => {
     const { data, error } = await sb
       .from("sakes")
-      .select("id,legacy_id,name,reading,rating,classification,prefecture,brewery,drank_on,comment,is_published,created_at,updated_at,sake_images(id,sort_order,source,path,focus)")
+      .select("id,legacy_id,name,reading,rating,classification,rice,prefecture,brewery,drank_on,comment,is_published,created_at,updated_at,sake_images(id,sort_order,source,path,focus)")
       .order("created_at", { ascending: false });
     const notice = $("#listNotice");
     if (error) {
@@ -178,7 +179,7 @@
       if (state.status === "published" && !r.is_published) return false;
       if (state.status === "draft" && r.is_published) return false;
       if (!words) return true;
-      return fold([r.name, r.reading, r.prefecture, r.brewery, r.classification, r.comment].join(" ")).includes(words);
+      return fold([r.name, r.reading, r.prefecture, r.brewery, r.classification, r.rice, r.comment].join(" ")).includes(words);
     });
     const pub = state.records.filter((r) => r.is_published).length;
     $("#recordCount").textContent = `${state.records.length}件（公開 ${pub}・下書き ${state.records.length - pub}）`;
@@ -202,6 +203,9 @@
   const renderBreweryList = () => {
     const names = [...new Set(state.records.map((r) => r.brewery).filter(Boolean))].sort((a, b) => a.localeCompare(b, "ja"));
     $("#breweryList").innerHTML = names.map((n) => `<option value="${esc(n)}"></option>`).join("");
+    // 酒米の候補：よく使われるもの＋これまでに入力したもの
+    const rices = [...new Set([...COMMON_RICE, ...state.records.map((r) => r.rice).filter(Boolean)])];
+    $("#riceList").innerHTML = rices.map((n) => `<option value="${esc(n)}"></option>`).join("");
   };
 
   const bindList = () => {
@@ -223,6 +227,7 @@
     name: () => $("#fName"),
     reading: () => $("#fReading"),
     classification: () => $("#fClass"),
+    rice: () => $("#fRice"),
     prefecture: () => $("#fPref"),
     brewery: () => $("#fBrewery"),
     drank_on: () => $("#fDate"),
@@ -247,6 +252,7 @@
     reading: fields.reading().value.trim(),
     rating: ($("input[name=rating]:checked") || {}).value || "",
     classification: fields.classification().value.trim(),
+    rice: fields.rice().value.trim(),
     prefecture: fields.prefecture().value,
     brewery: fields.brewery().value.trim(),
     drank_on: fields.drank_on().value,
@@ -258,6 +264,7 @@
     fields.name().value = v.name || "";
     fields.reading().value = v.reading || "";
     fields.classification().value = v.classification || "";
+    fields.rice().value = v.rice || "";
     fillPrefOptions(v.prefecture || "");
     fields.brewery().value = v.brewery || "";
     fields.drank_on().value = v.drank_on || "";
@@ -705,7 +712,7 @@
   const renderHeroGrid = () => {
     const words = fold($("#heroSearch").value);
     const all = heroSources().sort(newestFirst)
-      .filter((r) => !words || fold([r.name, r.reading, r.prefecture, r.brewery, r.classification].join(" ")).includes(words))
+      .filter((r) => !words || fold([r.name, r.reading, r.prefecture, r.brewery, r.classification, r.rice].join(" ")).includes(words))
       .flatMap((r) => r.sake_images.map((img) => ({ r, img })));
     const sel = state.hero.record;
     $("#heroCount").textContent = all.length ? `${all.length}枚の写真` : "該当する写真がありません。";
