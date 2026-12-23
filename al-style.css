@@ -288,6 +288,47 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
 .btn--danger:hover { color: #fff; }
 .btn:disabled { opacity: 0.5; cursor: not-allowed; }
 
+/* ---------- いいね ---------- */
+.like {
+  position: relative; z-index: 3; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px;
+  border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--white); color: var(--ink);
+  font-size: 12px; font-weight: 700; line-height: 1; letter-spacing: 0.08em; white-space: nowrap;
+  transition: border-color 0.3s, color 0.3s;
+}
+.like:hover { border-color: var(--ink); }
+.like__icon { flex: none; width: 20px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; transition: transform 0.4s var(--ease); }
+.like:hover .like__icon { transform: rotate(-10deg); }
+.like__count { min-width: 0.7em; font-family: var(--font-en); font-size: 15px; font-weight: 500; letter-spacing: 0.05em; }
+.like__count:empty { display: none; }
+.like.is-liked { border-color: var(--accent); color: var(--accent); }
+.like.is-liked .like__cup { fill: var(--accent); }
+.like.is-waiting { visibility: hidden; }
+.like--site, .detail__like .like { min-height: 46px; padding: 0 20px; font-size: 13px; }
+.hero__like { min-height: 46px; margin-top: 32px; }
+.card__like { margin-top: auto; padding-top: 14px; }
+.card__like:empty { display: none; }
+.detail__like { margin-top: 20px; }
+
+.cheers {
+  position: fixed; z-index: 60; width: 180px; padding: 12px 0 16px; pointer-events: none; text-align: center;
+  background: var(--paper); box-shadow: var(--shadow-soft); animation: cheersPanel 1.9s var(--ease) both;
+}
+.cheers svg { display: block; width: 100%; height: auto; }
+.cheers__cup { fill: none; stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; }
+.cheers__sake { fill: var(--accent); }
+.cheers__left, .cheers__right { transform-box: fill-box; transform-origin: 50% 100%; }
+.cheers__left { transform: rotate(8deg); animation: cheersLeft 1.9s var(--ease) both; }
+.cheers__right { transform: rotate(-8deg); animation: cheersRight 1.9s var(--ease) both; }
+.cheers__drops { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 20; animation: cheersDrops 1.9s ease-out both; }
+.cheers p { display: flex; justify-content: center; align-items: baseline; gap: 8px; margin: 4px 0 0; line-height: 1; animation: cheersText 1.9s var(--ease) both; }
+.cheers strong { color: var(--ink); font-size: 16px; letter-spacing: 0.2em; }
+.cheers p span { font-family: var(--font-en); font-size: 12px; letter-spacing: 0.12em; color: var(--text-muted); }
+@keyframes cheersPanel { 0% { opacity: 0; transform: translateY(8px); } 12%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes cheersLeft { 0%, 8% { transform: translateX(-32px) rotate(-6deg); } 34% { transform: translateX(3px) rotate(12deg); } 48% { transform: translateX(-5px) rotate(4deg); } 64%, 100% { transform: rotate(8deg); } }
+@keyframes cheersRight { 0%, 8% { transform: translateX(32px) rotate(6deg); } 34% { transform: translateX(-3px) rotate(-12deg); } 48% { transform: translateX(5px) rotate(-4deg); } 64%, 100% { transform: rotate(-8deg); } }
+@keyframes cheersDrops { 0%, 32% { stroke-dashoffset: 20; opacity: 0; } 34% { opacity: 1; } 56%, 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes cheersText { 0%, 36% { opacity: 0; transform: translateY(6px); } 56%, 100% { opacity: 1; transform: none; } }
+
 /* ---------- Table ---------- */
 .table-wrap { overflow-x: auto; border-top: 1px solid var(--ink); -webkit-overflow-scrolling: touch; }
 .data-table { width: 100%; min-width: 980px; border-collapse: collapse; font-size: 13px; line-height: 1.7; letter-spacing: 0.05em; }
@@ -436,6 +477,8 @@ img.f-right { object-position: 100% 50%; transform-origin: 100% 50%; transform: 
   .card__facts { font-size: 11px; gap: 0 10px; }
   .card__facts .fact-date { display: none; }
   .card__comment { font-size: 11.5px; }
+  .hero__like { margin-top: 24px; }
+  .card__like .like { padding: 0 10px; gap: 6px; font-size: 11px; }
   .detail { width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; }
   .detail__inner { max-height: 100dvh; height: 100%; }
   .detail__name { font-size: 24px; }

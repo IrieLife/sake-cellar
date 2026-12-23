@@ -2,7 +2,8 @@
    1) Supabase から公開中の記録を取得（失敗したら al-data.json のスナップショットを表示）
    2) 検索・絞り込み・並び替え・カード/表の切り替え（条件は URL に保存）
    3) 詳細表示（写真の切り替え・スワイプ・キーボード）
-   4) GoatCounter（累計表示、?admin=1 で本人のアクセスを除外） */
+   4) いいね（お酒ごと・サイト全体。乾杯のアニメーション付き）
+   5) GoatCounter（累計表示、?admin=1 で本人のアクセスを除外） */
 (() => {
   "use strict";
 
@@ -98,6 +99,131 @@
   const orUnknown = (v, fallback = "不明") => (v ? esc(v) : `<span class="muted">${fallback}</span>`);
   const focusAttr = (img) => (img.focus === "left" || img.focus === "right" ? `class="f-${img.focus}"` : "");
 
+  // ---------- いいね ----------
+  // state.likes: undefined = 読み込み中 / null = 使えない（ボタンを出さない） / { site, items } = 件数
+  const LIKE_CLIENT_KEY = "al-like-client";
+  const LIKED_KEY = "al-liked";
+  const newId = () => (crypto.randomUUID ? crypto.randomUUID() : "10000000-1000-4000-8000-100000000000".replace(/[018]/g, (c) => (c ^ (crypto.getRandomValues(new Uint8Array(1))[0] & (15 >> (c / 4)))).toString(16)));
+  const store = {
+    get(key) { try { return localStorage.getItem(key); } catch { return null; } },
+    set(key, value) { try { localStorage.setItem(key, value); } catch { /* 保存できない環境では、この表示中だけ覚える */ } },
+  };
+  let likeClient = store.get(LIKE_CLIENT_KEY);
+  const liked = new Set((store.get(LIKED_KEY) || "").split(",").filter(Boolean));
+  const likeSending = new Set();
+
+  const likeCount = (id) => (state.likes ? Number(id === "site" ? state.likes.site : state.likes.items[id]) || 0 : 0);
+  const CUP_ICON = `<svg class="like__icon" viewBox="0 0 24 20" aria-hidden="true"><path class="like__cup" d="M2 3h20l-3 12H5z"/><path d="M8 18h8"/></svg>`;
+
+  const likeHtml = (id, name) => {
+    if (!id || state.likes === null) return "";
+    const on = liked.has(id);
+    const n = likeCount(id);
+    const text = id === "site" ? "このサイトにいいね" : "いいね";
+    return `<button class="like${id === "site" ? " like--site" : ""}${on ? " is-liked" : ""}${state.likes ? "" : " is-waiting"}" type="button" data-like="${esc(id)}" aria-pressed="${on}" aria-label="${esc(id === "site" ? text : `${name}に${text}`)}（${n}件）">${CUP_ICON}<span class="like__text">${text}</span><span class="like__count">${n || ""}</span></button>`;
+  };
+
+  // 表示中のボタンをその場で更新する（id を渡すと、その対象だけ）
+  const refreshLikes = (id) => {
+    $$(".like[data-like]").forEach((b) => {
+      const key = b.dataset.like;
+      if (id && key !== id) return;
+      if (!state.likes) { if (state.likes === null) b.remove(); return; }
+      const on = liked.has(key);
+      const n = likeCount(key);
+      b.classList.remove("is-waiting");
+      b.classList.toggle("is-liked", on);
+      b.setAttribute("aria-pressed", String(on));
+      b.setAttribute("aria-label", b.getAttribute("aria-label").replace(/（\d+件）$/, `（${n}件）`));
+      $(".like__count", b).textContent = n || "";
+    });
+  };
+
+  const callRpc = async (name, body) => {
+    const res = await withTimeout(fetch(`${CONFIG.supabaseUrl}/rest/v1/rpc/${name}`, {
+      method: "POST",
+      headers: { apikey: CONFIG.publishableKey, "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
+    }), 8000);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    return res.json();
+  };
+
+  const loadLikes = async () => {
+    try {
+      const data = await callRpc("like_counts", {});
+      state.likes = { site: Number(data.site) || 0, items: data.items || {} };
+    } catch (err) {
+      console.warn("いいねの件数を取得できませんでした。", err);
+      state.likes = null;
+    }
+    refreshLikes();
+  };
+
+  // 盃が2つ寄って乾杯する、小さなアニメーション（ボタンの近くに出す）
+  const CHEERS_MS = 1900;
+  const playCheers = (button) => {
+    $$(".cheers").forEach((el) => el.remove());
+    const cup = `<path class="cheers__sake" d="M3 7h44l-1.6 7H4.6z"/><path class="cheers__cup" d="M0 0h50l-8 34H8z"/><path class="cheers__cup" d="M14 34h22v5H14z"/>`;
+    const el = document.createElement("div");
+    el.className = "cheers";
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `
+      <svg viewBox="0 0 180 104">
+        <g transform="translate(37 50)"><g class="cheers__left">${cup}</g></g>
+        <g transform="translate(93 50)"><g class="cheers__right">${cup}</g></g>
+        <g class="cheers__drops"><path d="M90 40V22"/><path d="M78 43L66 29"/><path d="M102 43l12-14"/></g>
+      </svg>
+      <p><strong>乾杯</strong><span>Kanpai</span></p>`;
+    const dlg = dialog();
+    (dlg.open ? dlg : document.body).append(el);
+    const r = button.getBoundingClientRect();
+    const w = el.offsetWidth;
+    const h = el.offsetHeight;
+    const left = Math.max(12, Math.min(r.left + r.width / 2 - w / 2, document.documentElement.clientWidth - w - 12));
+    const top = r.top - h - 12 >= 12 ? r.top - h - 12 : Math.min(r.bottom + 12, window.innerHeight - h - 12);
+    el.style.left = `${left}px`;
+    el.style.top = `${top}px`;
+    setTimeout(() => el.remove(), CHEERS_MS);
+  };
+
+  const sendLike = async (button) => {
+    const id = button.dataset.like;
+    if (!state.likes || likeSending.has(id)) return;
+    playCheers(button);
+    if (liked.has(id)) return; // 2回目からは乾杯だけ（件数は増えない）
+    if (!likeClient) {
+      likeClient = newId();
+      store.set(LIKE_CLIENT_KEY, likeClient);
+    }
+    const setCount = (n) => { if (id === "site") state.likes.site = n; else state.likes.items[id] = n; };
+    const before = likeCount(id);
+    likeSending.add(id);
+    liked.add(id);
+    setCount(before + 1);
+    refreshLikes(id);
+    let failed = false;
+    try {
+      setCount(Number(await callRpc("add_like", { p_client: likeClient, p_sake: id === "site" ? null : id })) || before + 1);
+      store.set(LIKED_KEY, [...liked].join(","));
+    } catch (err) {
+      console.warn("いいねを送れませんでした。", err);
+      liked.delete(id);
+      setCount(before);
+      failed = true;
+    }
+    likeSending.delete(id);
+    refreshLikes(id);
+    if (failed) {
+      $$(".cheers").forEach((el) => el.remove());
+      $$(`.like[data-like="${id}"] .like__text`).forEach((t) => {
+        const original = t.textContent;
+        t.textContent = "送れませんでした";
+        setTimeout(() => { t.textContent = original; }, 2500);
+      });
+    }
+  };
+
   // ---------- 検索・絞り込み・並び替え ----------
   const toHira = (s) => s.replace(/[\u30a1-\u30f6]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
   const fold = (s) => toHira(String(s ?? "").normalize("NFKC").toLowerCase());
@@ -160,6 +286,7 @@
           ${it.drankOn ? `<div class="fact-date"><dt>飲んだ日</dt><dd>${esc(formatDate(it.drankOn))}</dd></div>` : ""}
         </dl>
         ${it.comment ? `<p class="card__comment">${esc(it.comment)}</p>` : ""}
+        <div class="card__like">${likeHtml(it.id, it.name)}</div>
       </article>`;
   };
 
@@ -360,6 +487,11 @@
     $("#moreButton").addEventListener("click", () => update({ limit: state.limit + PAGE_SIZE }, { resetLimit: false }));
 
     document.addEventListener("click", (e) => {
+      const like = e.target.closest("[data-like]");
+      if (like) {
+        sendLike(like);
+        return;
+      }
       const reset = e.target.closest("[data-reset]");
       if (reset) {
         update({ search: "", filter: "all", pref: "" });
@@ -411,6 +543,7 @@
       <h2 class="detail__name" id="detailName">${esc(it.name || "名称未設定")}</h2>
       ${it.reading ? `<p class="detail__reading">${esc(it.reading)}</p>` : ""}
       <div class="detail__rating">${starsHtml(it.rating)}${it.rating ? `<small>${it.rating} / 6</small>` : ""}</div>
+      <div class="detail__like">${likeHtml(it.id, it.name)}</div>
       <dl class="detail__facts">
         <div><dt>県名</dt><dd>${orUnknown(it.prefecture)}</dd></div>
         <div><dt>酒造名</dt><dd>${orUnknown(it.brewery)}</dd></div>
@@ -552,6 +685,7 @@
     renderSkeleton();
     let raw;
     const heroRequest = fetchHero();
+    const likesRequest = loadLikes();
     try {
       raw = await fetchLive();
       state.source = "live";
@@ -560,6 +694,7 @@
       try {
         raw = await fetchSnapshot();
         state.source = "snapshot";
+        likesRequest.then(() => { state.likes = null; refreshLikes(); }); // 保存済みデータの表示中は、いいねを出さない
         showNotice("最新のデータを取得できなかったため、保存済みのデータを表示しています。しばらくしてから再読み込みしてください。");
       } catch (snapError) {
         console.error(snapError);
@@ -572,6 +707,7 @@
     state.hero = await heroRequest;
     renderStats();
     syncControls();
+    $("#siteLike").innerHTML = likeHtml("site");
     renderHero();
     render();
     const m = /^#item=(.+)$/.exec(location.hash);
