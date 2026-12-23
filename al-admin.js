@@ -26,12 +26,13 @@
   const refreshIfOld = async () => {
     if (!ownVersion || /access_token|error_description/.test(location.hash)) return;
     try {
-      const res = await fetch(location.pathname, { cache: "reload" }); // 一時保存の中身も最新に置き換わる
+      const res = await fetch(location.pathname, { cache: "no-store" });
       if (!res.ok) return;
       const latest = /al-admin\.js\?v=([\w-]+)/.exec(await res.text())?.[1];
       if (!latest || latest === ownVersion || state.dirty) return;
-      if (sessionStorage.getItem("al-admin-refreshed") === latest) return; // 繰り返し防止
-      sessionStorage.setItem("al-admin-refreshed", latest);
+      // 読み直した直後にまた古い画面なら、繰り返さない（開き直したときは再び確認する）
+      if (Date.now() - Number(sessionStorage.getItem("al-admin-refreshed-at")) < 15000) return;
+      sessionStorage.setItem("al-admin-refreshed-at", String(Date.now()));
       location.reload();
     } catch { /* 確認できないときはそのまま使う */ }
   };
