@@ -20,6 +20,7 @@
     view: "cards",
     limit: PAGE_SIZE,
     source: "live",
+    hero: null, // トップの写真の設定（管理画面で選んだもの。null なら自動）
   };
 
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -241,22 +242,52 @@
     select.value = state.pref;
   };
 
+  // トップの写真：管理画面の設定を優先し、使えないとき（未設定・記録が非公開・写真なし）は自動で選ぶ
+  const chosenHero = () => {
+    const h = state.hero;
+    if (!h) return null;
+    if (h.mode === "custom" && h.path) {
+      return { img: { url: imageUrl(h), focus: h.focus || "center" }, title: h.title || "", note: h.note || "", key: "" };
+    }
+    if (h.mode === "record") {
+      const it = state.items.find((i) => i.id === h.sake_id);
+      if (!it || !it.images.length) return null;
+      const url = imageUrl(h);
+      const img = it.images.find((i) => i.url === url);
+      return heroFromItem(it, img ? { url, focus: h.focus || "center" } : it.images[0]);
+    }
+    return null;
+  };
+
+  const heroFromItem = (it, img) => ({ img, title: it.name, note: [it.prefecture, it.brewery].filter(Boolean).join(" / "), key: it.key });
+
+  const autoHero = () => {
+    const withPhoto = state.items.filter((i) => i.images.length).sort(sorters.new);
+    const it = withPhoto.find((i) => i.rating >= 5) || withPhoto[0];
+    return it ? heroFromItem(it, it.images[0]) : null;
+  };
+
   const renderHero = () => {
     const fig = $("#heroPhoto");
     const frame = $(".hero__frame", fig);
     const caption = $(".hero__caption", fig);
     frame.classList.remove("is-loading");
-    const withPhoto = state.items.filter((i) => i.images.length).sort(sorters.new);
-    const pick = withPhoto.find((i) => i.rating >= 5) || withPhoto[0];
+    const chosen = chosenHero();
+    const pick = chosen || autoHero();
     if (!pick) {
       frame.innerHTML = `<div class="no-photo">Sake Cellar</div>`;
       caption.innerHTML = "";
       return;
     }
-    const img = pick.images[0];
-    frame.innerHTML = `<img src="${esc(img.url)}" alt="${esc(pick.name)}" ${focusAttr(img)} />`;
-    caption.innerHTML = `<button type="button" data-open="${esc(pick.key)}"><strong>${esc(pick.name)}</strong></button><span>${esc([pick.prefecture, pick.brewery].filter(Boolean).join(" / "))}</span>`;
-    bindImageFallbacks(frame);
+    const title = pick.title ? `<strong>${esc(pick.title)}</strong>` : "";
+    frame.innerHTML = `<img src="${esc(pick.img.url)}" alt="${esc(pick.title || "トップの写真")}" ${focusAttr(pick.img)} />`;
+    caption.innerHTML = (pick.key ? `<button type="button" data-open="${esc(pick.key)}">${title}</button>` : title) + (pick.note ? `<span>${esc(pick.note)}</span>` : "");
+    if (chosen) {
+      // 選んだ写真が読み込めないときは自動に戻す
+      $("img", frame).addEventListener("error", () => { state.hero = null; renderHero(); }, { once: true });
+    } else {
+      bindImageFallbacks(frame);
+    }
   };
 
   const renderSkeleton = () => {
@@ -491,6 +522,19 @@
     return data;
   };
 
+  // 設定が取れなくてもページは表示する（自動で選んだ写真になる）
+  const fetchHero = async () => {
+    try {
+      const url = `${CONFIG.supabaseUrl}/rest/v1/site_hero?select=mode,sake_id,source,path,focus,title,note&id=eq.1`;
+      const res = await withTimeout(fetch(url, { headers: { apikey: CONFIG.publishableKey, Accept: "application/json" } }), 4000);
+      if (!res.ok) return null;
+      const rows = await res.json();
+      return (Array.isArray(rows) && rows[0]) || null;
+    } catch {
+      return null;
+    }
+  };
+
   const fetchSnapshot = async () => {
     const res = await fetch(`al-data.json?v=${CONFIG.version || "1"}`, { cache: "no-cache" });
     if (!res.ok) throw new Error(`snapshot HTTP ${res.status}`);
@@ -507,6 +551,7 @@
   const load = async () => {
     renderSkeleton();
     let raw;
+    const heroRequest = fetchHero();
     try {
       raw = await fetchLive();
       state.source = "live";
@@ -524,6 +569,7 @@
       }
     }
     state.items = raw.map(normalize).filter((i) => i.name);
+    state.hero = await heroRequest;
     renderStats();
     syncControls();
     renderHero();

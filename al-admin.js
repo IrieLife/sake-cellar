@@ -36,12 +36,13 @@
     status: "all",
     search: "",
     edit: null, // { id, isNew, original, images: [...], removedStorage: Set }
+    hero: null, // トップの写真の編集中の内容 { mode, record, custom, ... }
     dirty: false,
     saving: false,
   };
 
   // ---------- 共通 UI ----------
-  const views = ["loginView", "deniedView", "listView", "editView"];
+  const views = ["loginView", "deniedView", "listView", "editView", "heroView"];
   const show = (id) => {
     views.forEach((v) => { $(`#${v}`).hidden = v !== id; });
     window.scrollTo(0, 0);
@@ -639,6 +640,215 @@
     });
   };
 
+  // ---------- トップの写真 ----------
+  const HERO_PAGE = 24;
+  const HERO_DEFAULT = { mode: "auto", sake_id: null, source: null, path: null, focus: "center", title: "", note: "" };
+
+  const heroSources = () => state.records.filter((r) => r.is_published && r.sake_images.length);
+  const newestFirst = (a, b) => (b.drank_on || b.created_at || "").localeCompare(a.drank_on || a.created_at || "") || (b.created_at || "").localeCompare(a.created_at || "");
+
+  // 公開ページ（al-app.js の autoHero）と同じ選び方
+  const autoHeroRecord = () => {
+    const list = heroSources().sort(newestFirst);
+    return list.find((r) => r.rating >= 5) || list[0] || null;
+  };
+
+  const openHero = async () => {
+    const { data, error } = await sb.from("site_hero").select("mode,sake_id,source,path,focus,title,note").eq("id", 1).maybeSingle();
+    if (location.hash !== "#hero") return;
+    if (error) {
+      toast(errorText(error).replace("保存できませんでした", "設定を読み込めませんでした"));
+      location.hash = "";
+      return;
+    }
+    const cur = { ...HERO_DEFAULT, ...(data || {}) };
+    const custom = cur.mode === "custom";
+    const rec = cur.mode === "record" ? heroSources().find((r) => r.id === cur.sake_id) : null;
+    const recImg = rec && (rec.sake_images.find((i) => i.path === cur.path) || rec.sake_images[0]);
+    state.edit = null;
+    state.hero = {
+      mode: cur.mode === "record" && !rec ? "auto" : cur.mode,
+      record: rec ? { sake_id: rec.id, source: recImg.source, path: recImg.path, focus: cur.focus } : null,
+      custom: custom ? { source: "storage", path: cur.path, focus: cur.focus } : null,
+      savedCustomPath: custom ? cur.path : null,
+      limit: HERO_PAGE,
+      busy: false,
+    };
+    state.dirty = false;
+    $("#heroSearch").value = "";
+    $("#heroTitleText").value = custom ? cur.title || "" : "";
+    $("#heroNoteText").value = custom ? cur.note || "" : "";
+    setMessage($("#heroMessage"), cur.mode === "record" && !rec ? "選んでいたお酒が非公開か削除されたため、いまは自動で表示しています。" : "");
+    renderHeroEditor();
+    show("heroView");
+  };
+
+  const heroSelection = () => (state.hero.mode === "auto" ? null : state.hero[state.hero.mode]);
+
+  const renderHeroGrid = () => {
+    const words = fold($("#heroSearch").value);
+    const all = heroSources().sort(newestFirst)
+      .filter((r) => !words || fold([r.name, r.reading, r.prefecture, r.brewery, r.classification].join(" ")).includes(words))
+      .flatMap((r) => r.sake_images.map((img) => ({ r, img })));
+    const sel = state.hero.record;
+    $("#heroCount").textContent = all.length ? `${all.length}枚の写真` : "該当する写真がありません。";
+    $("#heroGrid").innerHTML = all.slice(0, state.hero.limit).map(({ r, img }) => `
+      <button type="button" class="hero-pick" data-sake="${esc(r.id)}" data-path="${esc(img.path)}" aria-pressed="${Boolean(sel && sel.sake_id === r.id && sel.path === img.path)}">
+        <span class="hero-pick__img"><img src="${esc(photoUrl(img))}" alt="" loading="lazy" decoding="async" ${focusClass(img.focus)} /></span>
+        <span class="hero-pick__name">${esc(r.name)}</span>
+      </button>`).join("");
+    $("#heroMore").hidden = all.length <= state.hero.limit;
+  };
+
+  const focusClass = (focus) => (focus === "left" || focus === "right" ? `class="f-${focus}"` : "");
+
+  const renderHeroPreview = () => {
+    const h = state.hero;
+    let img = heroSelection();
+    let title = "";
+    let note = "";
+    const rec = h.mode === "auto" ? autoHeroRecord() : h.mode === "record" && img ? state.records.find((r) => r.id === img.sake_id) : null;
+    if (h.mode === "auto" && rec) img = rec.sake_images[0];
+    if (rec) {
+      title = rec.name;
+      note = [rec.prefecture, rec.brewery].filter(Boolean).join(" / ");
+    } else if (h.mode === "custom") {
+      title = $("#heroTitleText").value.trim();
+      note = $("#heroNoteText").value.trim();
+    }
+    $("#heroPreview").innerHTML = img ? `<img src="${esc(photoUrl(img))}" alt="選んでいる写真" ${focusClass(img.focus)} />` : `<span class="no-photo">未選択</span>`;
+    $("#heroPreviewCaption").innerHTML = `<strong>${esc(title)}</strong><span>${esc(note)}</span>`;
+    $("#heroFocus").hidden = h.mode === "auto" || !img;
+    $$("#heroFocus button").forEach((b) => b.setAttribute("aria-pressed", String(Boolean(img) && b.dataset.focus === (img.focus || "center"))));
+  };
+
+  const renderHeroEditor = () => {
+    const h = state.hero;
+    $$("input[name=heroMode]").forEach((r) => { r.checked = r.value === h.mode; });
+    $("#heroAuto").hidden = h.mode !== "auto";
+    $("#heroRecord").hidden = h.mode !== "record";
+    $("#heroCustom").hidden = h.mode !== "custom";
+    $("#heroFileLabel").textContent = h.custom ? "別の写真に変える" : "写真を選ぶ";
+    if (h.mode === "record") renderHeroGrid();
+    renderHeroPreview();
+  };
+
+  const setHeroFile = async (file) => {
+    const h = state.hero;
+    if (!file || !h || h.busy) return;
+    const msg = $("#heroMessage");
+    h.busy = true;
+    $("#heroSave").disabled = true;
+    setMessage(msg, "写真を縮小しています…");
+    try {
+      const blob = await shrink(file);
+      if (state.hero !== h) return;
+      if (h.custom?.previewUrl) URL.revokeObjectURL(h.custom.previewUrl);
+      // アップロードは「保存する」を押したときに行う（途中でやめても写真が残らない）
+      h.custom = { source: "storage", path: "", focus: "center", blob, previewUrl: URL.createObjectURL(blob) };
+      state.dirty = true;
+      setMessage(msg, "");
+      renderHeroEditor();
+    } catch (err) {
+      console.error(err);
+      if (state.hero === h) setMessage(msg, "この写真は読み込めませんでした（HEIC は JPEG に変換してから選んでください）。", "error");
+    } finally {
+      h.busy = false;
+      $("#heroSave").disabled = false;
+    }
+  };
+
+  const saveHero = async (e) => {
+    e.preventDefault();
+    const h = state.hero;
+    if (!h || h.busy) return;
+    const msg = $("#heroMessage");
+    const sel = heroSelection();
+    if (h.mode !== "auto" && !sel) {
+      setMessage(msg, "写真を選んでください。", "error");
+      return;
+    }
+    h.busy = true;
+    $("#heroSave").disabled = true;
+    setMessage(msg, "保存しています…");
+    let uploaded = null;
+    try {
+      const row = { id: 1, ...HERO_DEFAULT, title: null, note: null, mode: h.mode };
+      if (h.mode === "record") Object.assign(row, { sake_id: sel.sake_id, source: sel.source, path: sel.path, focus: sel.focus });
+      if (h.mode === "custom") {
+        let path = sel.path;
+        if (sel.blob) {
+          path = `hero/${uuid()}.${sel.blob.type === "image/webp" ? "webp" : "jpg"}`;
+          const { error } = await sb.storage.from(BUCKET).upload(path, sel.blob, { contentType: sel.blob.type, cacheControl: "31536000", upsert: false });
+          if (error) throw error;
+          uploaded = path;
+        }
+        Object.assign(row, { source: "storage", path, focus: sel.focus, title: $("#heroTitleText").value.trim() || null, note: $("#heroNoteText").value.trim() || null });
+      }
+      const { error } = await sb.from("site_hero").upsert(row);
+      if (error) throw error;
+      // 保存に成功してから、使わなくなった専用の写真を消す
+      if (h.savedCustomPath && h.savedCustomPath !== row.path) await sb.storage.from(BUCKET).remove([h.savedCustomPath]);
+      state.dirty = false;
+      toast("トップの写真を保存しました。");
+      location.hash = "";
+    } catch (err) {
+      console.error(err);
+      if (uploaded) await sb.storage.from(BUCKET).remove([uploaded]);
+      setMessage(msg, errorText(err), "error");
+    } finally {
+      h.busy = false;
+      $("#heroSave").disabled = false;
+    }
+  };
+
+  const bindHero = () => {
+    $("#heroButton").addEventListener("click", () => { location.hash = "hero"; });
+    // 変更があるときの確認は hashchange 側でまとめて行う
+    const back = () => { location.hash = ""; };
+    $("#heroBack").addEventListener("click", back);
+    $("#heroCancel").addEventListener("click", back);
+    $("#heroForm").addEventListener("submit", saveHero);
+    $$("input[name=heroMode]").forEach((r) => r.addEventListener("change", () => {
+      state.hero.mode = r.value;
+      state.dirty = true;
+      setMessage($("#heroMessage"), "");
+      renderHeroEditor();
+    }));
+    $("#heroSearch").addEventListener("input", () => { state.hero.limit = HERO_PAGE; renderHeroGrid(); });
+    $("#heroSearch").addEventListener("keydown", (e) => { if (e.key === "Enter") e.preventDefault(); });
+    $("#heroMore").addEventListener("click", () => { state.hero.limit += HERO_PAGE; renderHeroGrid(); });
+    $("#heroGrid").addEventListener("click", (e) => {
+      const b = e.target.closest(".hero-pick");
+      if (!b) return;
+      const img = state.records.find((r) => r.id === b.dataset.sake)?.sake_images.find((i) => i.path === b.dataset.path);
+      if (!img) return;
+      state.hero.record = { sake_id: b.dataset.sake, source: img.source, path: img.path, focus: img.focus || "center" };
+      state.dirty = true;
+      setMessage($("#heroMessage"), "");
+      $$(".hero-pick").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      renderHeroPreview();
+    });
+    $("#heroFocus").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-focus]");
+      const sel = b && heroSelection();
+      if (!sel) return;
+      sel.focus = b.dataset.focus;
+      state.dirty = true;
+      renderHeroPreview();
+    });
+    ["heroTitleText", "heroNoteText"].forEach((id) => $(`#${id}`).addEventListener("input", () => { state.dirty = true; renderHeroPreview(); }));
+    const input = $("#heroFile");
+    input.addEventListener("change", () => { setHeroFile(input.files[0]); input.value = ""; });
+    const drop = $("#heroDrop");
+    ["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("is-over"); }));
+    ["dragleave", "drop"].forEach((t) => drop.addEventListener(t, () => drop.classList.remove("is-over")));
+    drop.addEventListener("drop", (e) => {
+      e.preventDefault();
+      setHeroFile(Array.from(e.dataTransfer.files || []).find((f) => f.type.startsWith("image/")));
+    });
+  };
+
   // ---------- 使われていない写真の掃除 ----------
   const listAll = async (prefix) => {
     const out = [];
@@ -673,18 +883,24 @@
     }
   };
 
-  // ---------- 画面の切り替え（#new / #edit=ID / 一覧） ----------
+  // ---------- 画面の切り替え（#new / #edit=ID / #hero / 一覧） ----------
   let lastHash = location.hash;
   const route = async () => {
     if (!state.user) return;
     const h = location.hash.replace(/^#/, "");
-    if (h === "new") openEditor(null);
+    if (h !== "hero") state.hero = null;
+    if (h === "hero") await openHero();
+    else if (h === "new") openEditor(null);
     else if (h.startsWith("edit=")) openEditor(decodeURIComponent(h.slice(5)));
     else { state.edit = null; renderList(); show("listView"); }
     lastHash = location.hash;
   };
   window.addEventListener("hashchange", async () => {
     if (/access_token|error_description/.test(location.hash)) return;
+    if (state.dirty && state.hero && location.hash !== "#hero") {
+      if (!(await confirmBox("トップの写真の変更を保存していません。破棄して移動しますか？", "破棄して移動"))) { history.replaceState(null, "", "#hero"); return; }
+      state.dirty = false;
+    }
     if (state.dirty && state.edit && !location.hash.startsWith(`#edit=${state.edit.id}`)) {
       const ok = await confirmBox("保存していない変更があります。破棄して移動しますか？（入力内容は一時保存から復元できます）", "移動する");
       if (!ok) { history.replaceState(null, "", lastHash || "#"); return; }
@@ -699,6 +915,7 @@
   bindList();
   bindPhotos();
   bindEditor();
+  bindHero();
   const linkError = /error_description=([^&]+)/.exec(location.hash);
   sb.auth.getSession().then(({ data }) => {
     if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname);

@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="al-style.css?v=20261221-v4" />
-    <link rel="stylesheet" href="al-admin.css?v=20261219-v3" />
+    <link rel="stylesheet" href="al-admin.css?v=20261223-v5" />
   </head>
   <body class="notranslate al-admin">
     <header class="site-header admin-header">
@@ -60,7 +60,10 @@
           <p class="eyebrow">Records</p>
           <h1 class="admin-title">記録の一覧 <small id="recordCount"></small></h1>
         </div>
-        <button class="btn" type="button" id="newButton">＋ 新しく記録する</button>
+        <div class="admin-bar__buttons">
+          <button class="btn btn--ghost" type="button" id="heroButton">トップの写真を選ぶ</button>
+          <button class="btn" type="button" id="newButton">＋ 新しく記録する</button>
+        </div>
       </div>
       <div class="admin-tools">
         <label class="search">
@@ -184,6 +187,85 @@
       </form>
     </main>
 
+    <!-- トップの写真 -->
+    <main class="admin-main" id="heroView" hidden>
+      <div class="admin-bar">
+        <div>
+          <button class="back-link" type="button" id="heroBack">‹ 一覧に戻る</button>
+          <h1 class="admin-title">トップの写真</h1>
+        </div>
+      </div>
+      <form id="heroForm" class="edit-form" novalidate>
+        <div class="hero-edit">
+          <div class="hero-edit__main">
+            <section class="form-section">
+              <h2 class="form-section__title" id="heroModeLabel"><span>Type</span>選び方</h2>
+              <div class="rating-input hero-modes" role="radiogroup" aria-labelledby="heroModeLabel">
+                <label><input type="radio" name="heroMode" value="auto" /><span>自動</span></label>
+                <label><input type="radio" name="heroMode" value="record" /><span>登録済みのお酒から</span></label>
+                <label><input type="radio" name="heroMode" value="custom" /><span>自分で写真を登録</span></label>
+              </div>
+            </section>
+
+            <p class="hero-note" id="heroAuto">評価が5以上のお酒のうち、いちばん新しい記録の写真を自動で表示します。</p>
+
+            <section class="form-section" id="heroRecord" hidden>
+              <h2 class="form-section__title"><span>Photos</span>写真を選ぶ</h2>
+              <label class="search">
+                <span class="visually-hidden">お酒を検索</span>
+                <svg class="search__icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="1.4"/></svg>
+                <input type="search" id="heroSearch" placeholder="銘柄・読み方・県名・酒造名で検索" autocomplete="off" />
+              </label>
+              <p class="hero-count" id="heroCount" role="status"></p>
+              <div class="hero-grid" id="heroGrid"></div>
+              <button class="btn btn--ghost" type="button" id="heroMore" hidden>もっと見る</button>
+            </section>
+
+            <section class="form-section" id="heroCustom" hidden>
+              <h2 class="form-section__title"><span>Upload</span>写真を登録</h2>
+              <div class="photo-drop" id="heroDrop">
+                <input type="file" id="heroFile" accept="image/*" />
+                <label for="heroFile">
+                  <strong id="heroFileLabel">写真を選ぶ</strong>
+                  <small>クリックして選ぶ・ドラッグ＆ドロップ・スマホはカメラ撮影も可</small>
+                </label>
+              </div>
+              <div class="form-grid hero-texts">
+                <label class="field">
+                  <span class="field__label">写真の下の見出し（任意）</span>
+                  <input type="text" id="heroTitleText" maxlength="60" />
+                </label>
+                <label class="field">
+                  <span class="field__label">右側の文字（任意）</span>
+                  <input type="text" id="heroNoteText" maxlength="60" />
+                </label>
+              </div>
+            </section>
+          </div>
+
+          <aside class="hero-edit__side">
+            <h2 class="form-section__title"><span>Preview</span>見え方</h2>
+            <div class="hero-preview" id="heroPreview"></div>
+            <p class="hero-preview__caption" id="heroPreviewCaption"></p>
+            <div class="photo__focus hero-focus" id="heroFocus" role="group" aria-label="写真の表示位置">
+              <span>表示位置</span>
+              <button type="button" data-focus="left">左</button>
+              <button type="button" data-focus="center">中</button>
+              <button type="button" data-focus="right">右</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="edit-actions">
+          <p class="form-message" id="heroMessage" role="status" aria-live="polite"></p>
+          <div class="edit-actions__buttons hero-actions">
+            <button class="btn btn--ghost" type="button" id="heroCancel">キャンセル</button>
+            <button class="btn" type="submit" id="heroSave">保存する</button>
+          </div>
+        </div>
+      </form>
+    </main>
+
     <dialog class="confirm" id="confirmDialog">
       <form method="dialog">
         <p class="confirm__text" id="confirmText"></p>
@@ -198,6 +280,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script src="al-config.js?v=20261219-v3"></script>
-    <script src="al-admin.js?v=20261219-v3"></script>
+    <script src="al-admin.js?v=20261223-v5"></script>
   </body>
 </html>
