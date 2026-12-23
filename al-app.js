@@ -151,8 +151,14 @@
 
   const loadLikes = async () => {
     try {
-      const data = await callRpc("like_counts", {});
+      const data = await callRpc("like_counts", likeClient ? { p_client: likeClient } : {});
       state.likes = { site: Number(data.site) || 0, items: data.items || {} };
+      // 管理画面でクリアされたいいねは、もう一度押せる状態に戻す
+      if (Array.isArray(data.mine)) {
+        liked.clear();
+        data.mine.forEach((id) => liked.add(id));
+        store.set(LIKED_KEY, [...liked].join(","));
+      }
     } catch (err) {
       console.warn("いいねの件数を取得できませんでした。", err);
       state.likes = null;

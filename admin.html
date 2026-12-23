@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="al-style.css?v=20261221-v4" />
-    <link rel="stylesheet" href="al-admin.css?v=20261223-v5" />
+    <link rel="stylesheet" href="al-admin.css?v=20261223-v9" />
   </head>
   <body class="notranslate al-admin">
     <header class="site-header admin-header">
@@ -61,6 +61,7 @@
           <h1 class="admin-title">記録の一覧 <small id="recordCount"></small></h1>
         </div>
         <div class="admin-bar__buttons">
+          <button class="btn btn--ghost" type="button" id="likesButton">いいねを管理する</button>
           <button class="btn btn--ghost" type="button" id="heroButton">トップの写真を選ぶ</button>
           <button class="btn" type="button" id="newButton">＋ 新しく記録する</button>
         </div>
@@ -266,6 +267,18 @@
       </form>
     </main>
 
+    <!-- いいね -->
+    <main class="admin-main" id="likesView" hidden>
+      <div class="admin-bar">
+        <div>
+          <button class="back-link" type="button" id="likesBack">‹ 一覧に戻る</button>
+          <h1 class="admin-title">いいね <small id="likesTotal"></small></h1>
+        </div>
+      </div>
+      <p class="form-hint likes-hint">「1件減らす」は、このブラウザで押した分があればそれを、なければいちばん新しい1件を取り消します。いいねが付いているお酒だけを表示しています。</p>
+      <ul class="record-list" id="likesList" aria-label="いいねの件数"></ul>
+    </main>
+
     <dialog class="confirm" id="confirmDialog">
       <form method="dialog">
         <p class="confirm__text" id="confirmText"></p>
@@ -280,6 +293,6 @@
 
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.2/dist/umd/supabase.js"></script>
     <script src="al-config.js?v=20261219-v3"></script>
-    <script src="al-admin.js?v=20261223-v7"></script>
+    <script src="al-admin.js?v=20261223-v9"></script>
   </body>
 </html>

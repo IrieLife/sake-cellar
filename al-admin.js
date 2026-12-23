@@ -53,12 +53,13 @@
     search: "",
     edit: null, // { id, isNew, original, images: [...], removedStorage: Set }
     hero: null, // トップの写真の編集中の内容 { mode, record, custom, ... }
+    likes: null, // いいねの件数 { site, items }
     dirty: false,
     saving: false,
   };
 
   // ---------- 共通 UI ----------
-  const views = ["loginView", "deniedView", "listView", "editView", "heroView"];
+  const views = ["loginView", "deniedView", "listView", "editView", "heroView", "likesView"];
   const show = (id) => {
     views.forEach((v) => { $(`#${v}`).hidden = v !== id; });
     window.scrollTo(0, 0);
@@ -865,6 +866,77 @@
     });
   };
 
+  // ---------- いいね ----------
+  // 公開ページ（al-app.js）と同じブラウザで押した分を見分けるための番号
+  const likeClient = () => { try { return localStorage.getItem("al-like-client"); } catch { return null; } };
+  const likesError = (error) => errorText(error).replace("保存できませんでした", "いいねを更新できませんでした");
+
+  const renderLikes = () => {
+    const { site, items } = state.likes;
+    const rows = state.records.filter((r) => Number(items[r.id]) > 0)
+      .sort((a, b) => items[b.id] - items[a.id] || a.name.localeCompare(b.name, "ja"));
+    const total = Number(site) + rows.reduce((n, r) => n + Number(items[r.id]), 0);
+    $("#likesTotal").textContent = `合計 ${total}件`;
+    const row = (id, name, sub, thumb, n) => `
+      <li class="record record--like" data-like-id="${esc(id)}" data-like-name="${esc(name)}">
+        <span class="record__thumb">${thumb}</span>
+        <div>
+          <p class="record__name">${esc(name)}</p>
+          <p class="record__sub">${esc(sub)}</p>
+        </div>
+        <p class="like-num"><strong>${n}</strong>件</p>
+        <div class="like-actions">
+          <button class="mini-btn" type="button" data-like-act="one" aria-label="${esc(name)}のいいねを1件減らす" ${n ? "" : "disabled"}>1件減らす</button>
+          <button class="mini-btn mini-btn--danger" type="button" data-like-act="all" aria-label="${esc(name)}のいいねを0件に戻す" ${n ? "" : "disabled"}>0件に戻す</button>
+        </div>
+      </li>`;
+    $("#likesList").innerHTML = row("site", "サイト全体", "トップの「このサイトにいいね」", `<span class="no-photo">Site</span>`, Number(site)) +
+      rows.map((r) => {
+        const img = r.sake_images[0];
+        const thumb = img ? `<img src="${esc(photoUrl(img))}" alt="" loading="lazy" ${img.focus === "left" || img.focus === "right" ? `class="f-${img.focus}"` : ""} />` : `<span class="no-photo">No Photo</span>`;
+        return row(r.id, r.name, [r.classification, r.is_published ? "" : "下書き"].filter(Boolean).join("・"), thumb, Number(items[r.id]));
+      }).join("") +
+      (rows.length ? "" : `<li class="empty">いいねが付いているお酒は、まだありません。</li>`);
+  };
+
+  const openLikes = async () => {
+    const { data, error } = await sb.rpc("like_counts");
+    if (location.hash !== "#likes") return;
+    if (error) {
+      toast(errorText(error).replace("保存できませんでした", "いいねを読み込めませんでした"));
+      location.hash = "";
+      return;
+    }
+    state.likes = { site: Number(data.site) || 0, items: data.items || {} };
+    renderLikes();
+    show("likesView");
+  };
+
+  const removeLikes = async (button) => {
+    const { likeId: id, likeName: name } = button.closest("[data-like-id]").dataset;
+    const all = button.dataset.likeAct === "all";
+    const n = Number(id === "site" ? state.likes.site : state.likes.items[id]) || 0;
+    if (all && !(await confirmBox(`「${name}」のいいね ${n}件をすべて消して、0件に戻します。元に戻せません。`, "0件に戻す"))) return;
+    $$("#likesList button").forEach((b) => { b.disabled = true; });
+    const { data, error } = await sb.rpc("remove_likes", { p_sake: id === "site" ? null : id, p_all: all, p_client: likeClient() });
+    if (error) toast(likesError(error));
+    else {
+      if (id === "site") state.likes.site = Number(data) || 0;
+      else state.likes.items[id] = Number(data) || 0;
+      toast(all ? `「${name}」のいいねを0件に戻しました。` : `「${name}」のいいねを1件減らしました（残り ${Number(data) || 0}件）。`);
+    }
+    renderLikes();
+  };
+
+  const bindLikes = () => {
+    $("#likesButton").addEventListener("click", () => { location.hash = "likes"; });
+    $("#likesBack").addEventListener("click", () => { location.hash = ""; });
+    $("#likesList").addEventListener("click", (e) => {
+      const b = e.target.closest("[data-like-act]");
+      if (b) removeLikes(b);
+    });
+  };
+
   // ---------- 使われていない写真の掃除 ----------
   const listAll = async (prefix) => {
     const out = [];
@@ -899,13 +971,14 @@
     }
   };
 
-  // ---------- 画面の切り替え（#new / #edit=ID / #hero / 一覧） ----------
+  // ---------- 画面の切り替え（#new / #edit=ID / #hero / #likes / 一覧） ----------
   let lastHash = location.hash;
   const route = async () => {
     if (!state.user) return;
     const h = location.hash.replace(/^#/, "");
     if (h !== "hero") state.hero = null;
     if (h === "hero") await openHero();
+    else if (h === "likes") await openLikes();
     else if (h === "new") openEditor(null);
     else if (h.startsWith("edit=")) openEditor(decodeURIComponent(h.slice(5)));
     else { state.edit = null; renderList(); show("listView"); }
@@ -933,6 +1006,7 @@
   bindPhotos();
   bindEditor();
   bindHero();
+  bindLikes();
   const linkError = /error_description=([^&]+)/.exec(location.hash);
   sb.auth.getSession().then(({ data }) => {
     if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname);
